@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<!--
+  Cartwheel HW4 review interface (served by analysis/review_app/server.py).
+
+  Views: Review (read one scenario, all turns on one page, notes in the margin),
+  Taxonomy, Labeling (present/absent grid), Progress, Suggestions.
+
+  Visual encoding: hue = who produced the content (user blue, assistant green,
+  tool amber, help center teal, final reply dark green). A tool call and its
+  result share one box. Spacing separates steps; a labeled divider separates
+  turns. Monospace = arguments and results. Human highlights are yellow, agent
+  suggestions purple with a dashed border. Only the system prompt, identical in
+  every trace, is folded away.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cartwheel trace review</title>
+<style>
+  :root {
+    --user: #2563eb; --assistant: #059669; --tool: #b45309; --retrieval: #0e7490;
+    --final: #065f46; --system: #6b7280; --bad: #dc2626;
+    --bg: #f6f6f7; --panel: #fff; --ink: #1b1b1f; --muted: #6b7280; --line: #e4e4e7;
+    --hl: #fde68a; --pending: #fef3c7; --sugg: #ede9fe; --sugg-b: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .mono, pre, code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+  button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: #a1a1aa; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  input[type=text], textarea, select { font: inherit; font-size: 13.5px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; width: 100%; }
+  a { color: var(--user); }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  header.top h1 { font-size: 15px; margin: 0; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .src { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .src b.live { color: var(--assistant); } .src b.off { color: var(--bad); }
+  .count-badge { background: var(--sugg-b); color: #fff; border-radius: 10px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .view { display: none; } .view.active { display: block; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; display: none; z-index: 50; }
+
+  /* review layout */
+  #review.active { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 46px); }
+  #side { border-right: 1px solid var(--line); background: #fff; padding: 10px; overflow-y: auto; height: calc(100vh - 46px); position: sticky; top: 46px; font-size: 13px; }
+  #side h4 { margin: 12px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #side .item { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 5px; cursor: pointer; }
+  #side .item:hover { background: #f4f4f5; } #side .item.cur { background: #e4e4e7; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d4d4d8; flex: none; }
+  .dot.done { background: var(--assistant); } .dot.nf { background: #93c5fd; }
+  #side .meta { color: var(--muted); font-size: 11px; margin-left: auto; }
+  #main { padding: 16px 20px 160px; }
+  .conv-grid { display: grid; grid-template-columns: minmax(0, 780px) 290px; gap: 18px; }
+  #margin { position: relative; }
+
+  .conv-head { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .conv-head .title { font-size: 17px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #f4f4f5; color: #3f3f46; }
+  .chip.role { background: #dbeafe; color: #1e40af; }
+  .chip.warn { background: #fee2e2; color: #991b1b; }
+  .chip.flag { background: #fef3c7; color: #92400e; }
+  .ctx { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .convnotes { margin-top: 8px; }
+  .convnote { font-size: 13px; background: #fffbeb; border-left: 3px solid #f59e0b; padding: 4px 8px; margin-top: 4px; border-radius: 4px; display: flex; gap: 8px; }
+  .convnote.nf { background: #eff6ff; border-color: #60a5fa; }
+  .convnote .x { margin-left: auto; color: var(--muted); cursor: pointer; font-size: 12px; }
+
+  details.sys { margin-bottom: 14px; font-size: 13px; color: var(--system); }
+  details.sys summary { cursor: pointer; }
+
+  .turn-div { display: flex; align-items: center; gap: 10px; margin: 30px 0 12px; font-size: 12px; color: var(--muted); }
+  .turn-div::before, .turn-div::after { content: ""; flex: 1; border-top: 2px solid #d4d4d8; }
+  .turn-div b { color: var(--ink); font-size: 13px; }
+
+  .blk { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--system); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+  .blk .role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .blk.user { border-left-color: var(--user); } .blk.user .role { color: var(--user); }
+  .blk.assistant { border-left-color: var(--assistant); } .blk.assistant .role { color: var(--assistant); }
+  .blk.final { border-left-color: var(--final); border-width: 2px 2px 2px 6px; border-color: #a7f3d0; border-left-color: var(--final); background: #f0fdf4; }
+  .blk.final .role { color: var(--final); }
+  .blk.tool { border-left-color: var(--tool); } .blk.tool .role { color: var(--tool); }
+  .blk.retrieval { border-left-color: var(--retrieval); background: #f0fdfa; } .blk.retrieval .role { color: var(--retrieval); }
+  .blk.err { border-left-color: var(--bad); }
+  .tool-name { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 14px; }
+  .sub { font-size: 11px; color: var(--muted); margin: 6px 0 2px; text-transform: uppercase; letter-spacing: .04em; }
+  .seg { white-space: pre-wrap; word-wrap: break-word; }
+  .seg.code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12.5px; background: #fafafa; border-radius: 5px; padding: 6px 8px; }
+  .clip.clipped { max-height: 420px; overflow: hidden; position: relative; }
+  .clip.clipped::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, #fafafa); }
+  .more { font-size: 12px; margin-top: 4px; padding: 1px 8px; }
+  .status-ok { color: var(--assistant); font-weight: 600; } .status-bad { color: var(--bad); font-weight: 700; }
+
+  mark { padding: 0; border-radius: 2px; color: inherit; }
+  mark.hl { background: var(--hl); }
+  mark.pending { background: var(--pending); outline: 2px solid #f59e0b; }
+  mark.sugg { background: var(--sugg); border-bottom: 2px dashed var(--sugg-b); }
+  mark.hot { outline: 2px solid var(--ink); }
+
+  .mnote { position: absolute; left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid #f59e0b; border-radius: 6px; padding: 6px 8px; font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .mnote.sugg { border-left-color: var(--sugg-b); background: #faf5ff; }
+  .mnote.hot { box-shadow: 0 0 0 2px var(--ink); }
+  .mnote .q { color: var(--muted); font-style: italic; max-height: 3.2em; overflow: hidden; }
+  .mnote .tag { font-size: 10.5px; font-weight: 700; color: var(--sugg-b); text-transform: uppercase; }
+  .mnote .ops { margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .mnote .ops button { font-size: 11.5px; padding: 1px 7px; }
+  .mnote .hidden-ops { display: none; } .mnote:hover .hidden-ops { display: flex; }
+
+  #pop { position: absolute; z-index: 40; width: 380px; background: #fff; border: 1px solid #a1a1aa; border-radius: 8px; padding: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.15); display: none; }
+  #pop .q { font-size: 12px; color: var(--muted); font-style: italic; max-height: 4.5em; overflow: hidden; margin-bottom: 6px; }
+  #pop .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  details.ref { margin-top: 36px; background: #fff; border: 1px dashed #a1a1aa; border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  details.ref summary { cursor: pointer; color: var(--muted); }
+
+  .labels-panel { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .labels-panel h3 { margin: 0 0 6px; font-size: 14px; }
+  .lrow { display: grid; grid-template-columns: 210px 160px 1fr 60px; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .seg-btn button { padding: 2px 8px; font-size: 12px; }
+  .seg-btn button.on.fail { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .seg-btn button.on.pass { background: var(--assistant); color: #fff; border-color: var(--assistant); }
+  .synced { font-size: 11px; color: var(--muted); } .unsynced { font-size: 11px; color: var(--bad); }
+
+  /* other views */
+  .page { max-width: 1100px; margin: 0 auto; padding: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 4px; font-family: ui-monospace, Menlo, monospace; font-size: 15px; }
+  .kv { font-size: 13px; margin: 3px 0; } .kv b { color: #3f3f46; }
+  .muted { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #fafafa; font-weight: 600; }
+  td.cell { text-align: center; cursor: pointer; min-width: 70px; }
+  td.cell.fail { background: #fee2e2; color: #991b1b; font-weight: 600; }
+  td.cell.pass { background: #dcfce7; color: #166534; }
+  td.cell.empty { color: #a1a1aa; }
+  .link { color: var(--user); cursor: pointer; text-decoration: underline; }
+  .notelist li { cursor: pointer; margin: 2px 0; font-size: 13px; } .notelist li:hover { color: var(--user); }
+  .grid-wrap { overflow-x: auto; }
+  .bar { height: 8px; background: #e4e4e7; border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--assistant); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Cartwheel trace review</h1>
+  <div class="tabs">
+    <button data-view="review" class="active">Review</button>
+    <button data-view="taxonomy">Taxonomy</button>
+    <button data-view="labeling">Labeling</button>
+    <button data-view="progress">Progress</button>
+    <button data-view="suggestions">Suggestions<span id="sugg-count"></span></button>
+  </div>
+  <div class="src" id="src"></div>
+</header>
+
+<div id="review" class="view active">
+  <aside id="side"></aside>
+  <main id="main"><div class="muted">Loading...</div></main>
+</div>
+<div id="taxonomy" class="view"><div class="page" id="tax-page"></div></div>
+<div id="labeling" class="view"><div class="page" id="lab-page"></div></div>
+<div id="progress" class="view"><div class="page" id="prog-page"></div></div>
+<div id="suggestions" class="view"><div class="page" id="sugg-page"></div></div>
+
+<div id="pop">
+  <div class="q" id="pop-q"></div>
+  <textarea id="pop-text" rows="3" placeholder="What went wrong here, in your own words"></textarea>
+  <div class="hint">Enter to save, Shift+Enter for a new line, Esc to cancel</div>
+  <div style="display:flex; gap:6px; margin-top:6px">
+    <button class="primary" id="pop-save">Save</button><button id="pop-cancel">Cancel</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const S = { st: null, conv: null, cur: null, view: 'review', pending: null, segText: {}, showAll: false, sig: '' };
+const $ = (q, el = document) => el.querySelector(q);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 3200); }
+
+/* ---------- derived state ---------- */
+const anns = () => (S.st?.annotations || []).filter(a => !a.deleted);
+const annsFor = sid => anns().filter(a => a.scenario_id === sid);
+const modes = () => (S.st?.patterns?.modes || []).filter(m => m && m.name);
+const finalModes = () => modes().filter(m => m.status === 'final');
+const labelModes = () => finalModes().length ? finalModes() : modes();
+const sugg = () => Array.isArray(S.st?.suggestions) ? S.st.suggestions : [];
+const pendingSugg = () => sugg().filter(s => !s.status || s.status === 'pending');
+const convSummary = sid => (S.st?.conversations || []).find(c => c.scenario_id === sid);
+function batches() { return (S.st?.manifest?.batches || []).filter(b => b && Array.isArray(b.items)); }
+function sampleIds() { const out = []; batches().forEach(b => b.items.forEach(i => { if (!out.includes(i)) out.push(i); })); return out; }
+function batchOf(sid) { const b = batches().find(b => b.items.includes(sid)); return b ? b.name : null; }
+function isReviewed(sid) { return annsFor(sid).length > 0; }
+function isNoFailure(sid) { const a = annsFor(sid); return a.length > 0 && a.every(x => x.kind === 'no_failure'); }
+
+/* ---------- loading ---------- */
+async function refreshState(first) {
+  const st = await api('/api/state');
+  const sig = JSON.stringify([st.manifest, st.patterns, st.suggestions, st.labels, st.annotations.length]);
+  const prevPending = S.st ? pendingSugg().length : 0;
+  const prevBatches = S.st ? batches().length : 0;
+  S.st = st;
+  if (!first && sig === S.sig) return;
+  S.sig = sig;
+  if (!first) {
+    if (pendingSugg().length > prevPending) toast(`${pendingSugg().length - prevPending} new suggestion(s) to review`);
+    if (batches().length > prevBatches) toast('A new batch was added to the sample');
+  }
+  renderTop(); renderSide();
+  if (S.view === 'review' && S.conv && !S.pending && !$('#pop').matches('[style*="block"]')) renderConv(true);
+  if (S.view !== 'review') renderView();
+}
+function renderTop() {
+  const st = S.st;
+  $('#src').innerHTML = st.source === 'langfuse'
+    ? `Traces: <b class="live">live Langfuse</b>`
+    : `Traces: <b class="off">export file (offline)</b> <span title="${esc(st.source_note)}">(${esc(st.source_note)})</span>`;
+  const n = pendingSugg().length;
+  $('#sugg-count').innerHTML = n ? `<span class="count-badge">${n}</span>` : '';
+}
+
+/* ---------- sidebar ---------- */
+function renderSide() {
+  const side = $('#side');
+  const ids = sampleIds();
+  const reviewed = ids.filter(isReviewed).length;
+  let html = `<div><b>${reviewed}</b> of ${ids.length} sampled reviewed <span class="muted">(target 100)</span></div>
+    <div style="margin-top:6px"><button id="next-unrev">Next unreviewed</button></div>`;
+  if (!batches().length) html += `<p class="muted">No sample yet. Batches are added in Part B and appear here.</p>`;
+  batches().forEach(b => {
+    html += `<h4 title="${esc(b.reason || '')}">${esc(b.name)} (${b.items.filter(isReviewed).length}/${b.items.length})</h4>`;
+    b.items.forEach(sid => html += sideItem(sid));
+  });
+  html += `<label style="display:block;margin-top:14px;font-size:12px"><input type="checkbox" id="showall" ${S.showAll ? 'checked' : ''}> show scenarios outside the sample (browse only)</label>`;
+  if (S.showAll) {
+    const inSample = new Set(ids);
+    html += `<h4>Outside the sample</h4>`;
+    (S.st.conversations || []).map(c => c.scenario_id).sort().filter(s => !inSample.has(s)).forEach(sid => html += sideItem(sid));
+  }
+  side.innerHTML = html;
+  side.querySelectorAll('.item').forEach(el => el.onclick = () => openConv(el.dataset.sid));
+  $('#showall').onchange = e => { S.showAll = e.target.checked; renderSide(); };
+  $('#next-unrev').onclick = () => { const n = ids.find(s => !isReviewed(s)); n ? openConv(n) : toast('Every sampled scenario has a note'); };
+}
+function sideItem(sid) {
+  const c = convSummary(sid) || {};
+  const dot = isNoFailure(sid) ? 'nf' : isReviewed(sid) ? 'done' : '';
+  return `<div class="item ${sid === S.cur ? 'cur' : ''}" data-sid="${esc(sid)}"><span class="dot ${dot}"></span>${esc(sid.replace('support-', ''))}<span class="meta">${esc(c.role || '')}${c.turn_count > 1 ? ' · 2t' : ''}</span></div>`;
+}
+
+/* ---------- conversation ---------- */
+async function openConv(sid, focusAnn) {
+  closePop();
+  S.cur = sid;
+  S.conv = await api('/api/conversation/' + encodeURIComponent(sid));
+  switchView('review');
+  renderSide();
+  renderConv(false);
+  window.scrollTo(0, 0);
+  if (focusAnn) setTimeout(() => flashAnn(focusAnn), 80);
+}
+function flashAnn(id) {
+  const mk = document.querySelector(`#convbody mark[data-ids~="${id}"]`) || document.querySelector(`[data-ann="${id}"]`);
+  if (mk) { mk.scrollIntoView({block: 'center'}); mk.classList.add('hot'); setTimeout(() => mk.classList.remove('hot'), 1600); }
+}
+function seg(id, text, cls = '') { S.segText[id] = text || ''; return `<div class="seg ${cls}" data-seg="${id}">${segHtml(id)}</div>`; }
+function segItems(id) {
+  const sid = S.cur;
+  const out = [];
+  annsFor(sid).forEach(a => { if (a.segment === id && a.start != null) out.push({id: a.id, start: a.start, end: a.end, cls: 'hl'}); });
+  pendingSugg().forEach(s => { if (s.scenario_id === sid && s.segment === id && s.start != null) out.push({id: s.id, start: s.start, end: s.end, cls: 'sugg'}); });
+  if (S.pending && S.pending.seg === id) out.push({id: '__pending', start: S.pending.start, end: S.pending.end, cls: 'pending'});
+  return out;
+}
+function segHtml(id) {
+  const text = S.segText[id] || '';
+  const items = segItems(id).map(it => ({...it, start: Math.max(0, Math.min(text.length, it.start)), end: Math.max(0, Math.min(text.length, it.end))})).filter(it => it.end > it.start);
+  if (!items.length) return esc(text);
+  const pts = new Set([0, text.length]); items.forEach(it => { pts.add(it.start); pts.add(it.end); });
+  const p = [...pts].sort((a, b) => a - b);
+  let html = '';
+  for (let k = 0; k < p.length - 1; k++) {
+    const a = p[k], b = p[k + 1], piece = esc(text.slice(a, b));
+    const cov = items.filter(it => it.start <= a && it.end >= b);
+    if (!cov.length) { html += piece; continue; }
+    const cls = cov.some(c => c.cls === 'pending') ? 'pending' : cov.some(c => c.cls === 'hl') ? 'hl' : 'sugg';
+    html += `<mark class="${cls}" data-ids="${cov.map(c => c.id).join(' ')}">${piece}</mark>`;
+  }
+  return html;
+}
+function rerenderSeg(id) { const el = document.querySelector(`.seg[data-seg="${id}"]`); if (el) el.innerHTML = segHtml(id); }
+
+function renderConv(keepScroll) {
+  const c = S.conv; if (!c) return;
+  const y = window.scrollY;
+  S.segText = {};
+  const chips = [
+    `<span class="chip role">${esc(c.role)}</span>`,
+    c.intent && `<span class="chip">intent: ${esc(c.intent)}</span>`,
+    c.record_state && `<span class="chip">record: ${esc(c.record_state)}</span>`,
+    c.group && `<span class="chip">${esc(c.group)}</span>`,
+    c.difficulty && `<span class="chip">${esc(c.difficulty)}</span>`,
+    c.user_style && `<span class="chip">${esc(c.user_style)}</span>`,
+    `<span class="chip">${c.turn_count} turn${c.turn_count > 1 ? 's' : ''} · ${c.tool_count} tool call${c.tool_count === 1 ? '' : 's'}</span>`,
+    c.tool_errors && `<span class="chip warn">${c.tool_errors} tool error${c.tool_errors > 1 ? 's' : ''}</span>`,
+    c.denied && `<span class="chip warn">permission denied</span>`,
+    c.turn_count > 1 && `<span class="chip flag">multi-turn (rare)</span>`,
+    c.many_tools && `<span class="chip flag">many tool calls (top 10%)</span>`,
+    c.data_quality_case_id && `<span class="chip flag">data quality case: ${esc(c.data_quality_case_id)}</span>`,
+    c.duplicate_openers && `<span class="chip warn">two turns with the same message</span>`,
+  ].filter(Boolean).join('');
+  const b = batchOf(c.scenario_id);
+  const convLevel = annsFor(c.scenario_id).filter(a => !a.segment);
+  const nf = convLevel.find(a => a.kind === 'no_failure');
+  const convSugg = pendingSugg().filter(s => s.scenario_id === c.scenario_id && !s.segment);
+  let body = `<div class="conv-head">
+      <div class="title">${esc(c.scenario_id)} <span class="muted" style="font-size:13px;font-weight:400">${b ? 'batch: ' + esc(b) : '<span style="color:var(--bad)">not in the sample</span>'} · $${(c.cost || 0).toFixed(4)}</span></div>
+      <div class="chips">${chips}</div>
+      <div class="ctx">Session context: ${esc(c.session_context || 'n/a')} · prompt ${esc(c.prompt_version || '')}</div>
+      <div class="actions">
+        <button id="btn-nf">${nf ? 'Undo "no failure observed"' : 'No failure observed'}</button>
+        <button id="btn-convnote">Note on the whole conversation</button>
+        <button id="btn-prev">Previous</button><button id="btn-next">Next</button>
+      </div>
+      <div class="convnotes">${convLevel.map(a => `<div class="convnote ${a.kind === 'no_failure' ? 'nf' : ''}" data-ann="${a.id}"><span>${esc(a.note)}</span><span class="x" data-edit="${a.id}">edit</span><span class="x" data-del="${a.id}">delete</span></div>`).join('')}
+        ${convSugg.map(s => `<div class="convnote" style="background:#faf5ff;border-color:var(--sugg-b)"><span><b style="color:var(--sugg-b)">agent suggestion · ${esc(s.mode || '')}</b> ${esc(s.note || s.rationale || '')}${s.rationale && s.note ? `<br><span style="font-size:11.5px;color:var(--muted)">why: ${esc(s.rationale)}</span>` : ''}</span><span class="x" data-acc="${s.id}">accept</span><span class="x" data-rej="${s.id}">reject</span></div>`).join('')}
+      </div>
+    </div>
+    <details class="sys"><summary>System prompt (identical in every trace; the session context above is the part that varies)</summary>${seg('sys', c.system_prompt, 'code')}</details>`;
+  c.turns.forEach((t, i) => {
+    body += `<div class="turn-div"><b>Turn ${i + 1}</b> trace <span class="mono">${esc(t.trace_id)}</span>${t.link ? ` · <a href="${esc(t.link)}" target="_blank" rel="noopener">open in Langfuse</a>` : ''}</div>`;
+    body += `<div class="blk user"><div class="role">User</div>${seg(`t${i}.user`, t.user)}</div>`;
+    t.steps.forEach((s, j) => {
+      const k = `t${i}.s${j}`;
+      if (s.kind === 'assistant') {
+        body += `<div class="blk assistant"><div class="role">Assistant (in-between message)</div>${seg(k + '.text', s.text)}</div>`;
+      } else {
+        const bad = s.ok === false || s.error || s.denied;
+        const status = s.ok === true ? '<span class="status-ok">ok</span>' : bad ? `<span class="status-bad">${esc(s.denied ? 'permission denied' : (s.error || 'failed'))}</span>` : '';
+        body += `<div class="blk ${s.kind} ${bad ? 'err' : ''}">
+          <div class="role">${s.kind === 'retrieval' ? 'Help center search (retrieval)' : 'Tool call'}</div>
+          <div><span class="tool-name">${esc(s.name)}</span> ${status}</div>
+          <div class="sub">Arguments</div>${seg(k + '.args', s.args, 'code')}
+          <div class="sub">Result</div><div class="clip">${seg(k + '.result', s.result, 'code')}</div>
+        </div>`;
+      }
+    });
+    body += `<div class="blk final"><div class="role">Final reply to the user</div>${seg(`t${i}.final`, t.final)}</div>`;
+  });
+  body += labelsPanel(c.scenario_id);
+  body += `<details class="ref"><summary>Reference only: scenario expectation. Open after forming your own view.</summary><pre class="seg code">${esc(JSON.stringify(c.expected, null, 2))}</pre></details>`;
+
+  $('#main').innerHTML = `<div class="conv-grid"><div id="convbody">${body}</div><div id="margin">${marginHtml()}</div></div>`;
+  wireConv();
+  setupClips();
+  layoutMargin();
+  if (keepScroll) window.scrollTo(0, y);
+}
+function marginHtml() {
+  const sid = S.cur;
+  let h = '';
+  annsFor(sid).filter(a => a.segment).forEach(a => {
+    h += `<div class="mnote" data-id="${a.id}"><div class="q">"${esc(a.quote)}"</div><div>${esc(a.note)}</div>
+      ${a.source === 'accepted_suggestion' ? '<div class="tag" style="color:var(--muted)">from accepted suggestion</div>' : ''}
+      <div class="ops hidden-ops"><button data-edit="${a.id}">edit</button><button data-del="${a.id}">delete</button></div></div>`;
+  });
+  pendingSugg().filter(s => s.scenario_id === sid && s.segment).forEach(s => {
+    h += `<div class="mnote sugg" data-id="${s.id}"><div class="tag">agent suggestion · ${esc(s.mode || '')}</div>
+      <div class="q">"${esc(s.quote)}"</div><div>${esc(s.note || s.rationale || '')}</div>
+      ${s.rationale && s.note ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px">why: ${esc(s.rationale)}</div>` : ''}
+      <div class="ops"><button data-acc="${s.id}">accept</button><button data-rej="${s.id}">reject</button></div></div>`;
+  });
+  return h;
+}
+function layoutMargin() {
+  const m = $('#margin'); if (!m) return;
+  const mr = m.getBoundingClientRect();
+  const placed = [...m.querySelectorAll('.mnote')].map(n => {
+    const mk = document.querySelector(`#convbody mark[data-ids~="${n.dataset.id}"]`);
+    if (!mk || !mk.offsetParent) { n.style.display = 'none'; return null; }
+    n.style.display = '';
+    return {n, top: mk.getBoundingClientRect().top - mr.top};
+  }).filter(Boolean).sort((a, b) => a.top - b.top);
+  let last = 0;
+  placed.forEach(p => { const t = Math.max(p.top, last); p.n.style.top = t + 'px'; last = t + p.n.offsetHeight + 8; });
+  m.style.minHeight = last + 'px';
+}
+function setupClips() {
+  document.querySelectorAll('#convbody .clip').forEach(el => {
+    if (el.scrollHeight > 640 && !el.querySelector('mark')) {
+      el.classList.add('clipped');
+      const btn = document.createElement('button'); btn.className = 'more'; btn.textContent = 'show more';
+      btn.onclick = () => { const on = el.classList.toggle('clipped'); btn.textContent = on ? 'show more' : 'show less'; layoutMargin(); };
+      el.after(btn);
+    }
+  });
+}
+function wireConv() {
+  const c = S.conv;
+  $('#btn-nf').onclick = async () => {
+    const nf = annsFor(c.scenario_id).find(a => a.kind === 'no_failure' && !a.segment);
+    if (nf) await api('/api/annotations/delete', {id: nf.id});
+    else await api('/api/annotations/upsert', {scenario_id: c.scenario_id, segment: null, quote: '', note: 'no failure observed', kind: 'no_failure'});
+    await afterSave();
+  };
+  $('#btn-convnote').onclick = e => openPop({seg: null, quote: '(whole conversation)'}, e.target.getBoundingClientRect());
+  const ids = S.showAll ? (S.st.conversations || []).map(x => x.scenario_id).sort() : sampleIds();
+  const idx = ids.indexOf(c.scenario_id);
+  $('#btn-prev').onclick = () => idx > 0 && openConv(ids[idx - 1]);
+  $('#btn-next').onclick = () => idx >= 0 && idx < ids.length - 1 && openConv(ids[idx + 1]);
+  const main = $('#main');
+  main.querySelectorAll('[data-edit]').forEach(el => el.onclick = () => {
+    const a = anns().find(x => x.id === el.dataset.edit);
+    openPop({seg: a.segment, quote: a.quote || '(whole conversation)', id: a.id, note: a.note}, el.getBoundingClientRect());
+  });
+  main.querySelectorAll('[data-del]').forEach(el => el.onclick = async () => {
+    if (!confirm('Delete this note? It stays in the saved history as deleted.')) return;
+    await api('/api/annotations/delete', {id: el.dataset.del}); await afterSave();
+  });
+  main.querySelectorAll('[data-acc]').forEach(el => el.onclick = () => decideOne(el.dataset.acc, 'accepted'));
+  main.querySelectorAll('[data-rej]').forEach(el => el.onclick = () => decideOne(el.dataset.rej, 'rejected'));
+  // hover linking
+  main.querySelectorAll('mark[data-ids]').forEach(mk => {
+    mk.onmouseenter = () => mk.dataset.ids.split(' ').forEach(id => document.querySelector(`.mnote[data-id="${id}"]`)?.classList.add('hot'));
+    mk.onmouseleave = () => document.querySelectorAll('.mnote.hot').forEach(n => n.classList.remove('hot'));
+  });
+  main.querySelectorAll('.mnote').forEach(n => {
+    n.onmouseenter = () => document.querySelectorAll(`mark[data-ids~="${n.dataset.id}"]`).forEach(m => m.classList.add('hot'));
+    n.onmouseleave = () => document.querySelectorAll('mark.hot').forEach(m => m.classList.remove('hot'));
+  });
+  wireLabelsPanel(main);
+}
+async function afterSave() { await refreshState(true); renderConv(true); }
+
+/* ---------- selecting text and writing a note ---------- */
+function offsetIn(segEl, node, off) { const r = document.createRange(); r.selectNodeContents(segEl); r.setEnd(node, off); return r.toString().length; }
+document.addEventListener('mouseup', e => {
+  if (S.view !== 'review' || e.target.closest('#pop') || e.target.closest('.mnote') || e.target.closest('button')) return;
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const range = sel.getRangeAt(0);
+  const el = n => (n.nodeType === 3 ? n.parentElement : n)?.closest('.seg');
+  const a = el(range.startContainer), b = el(range.endContainer);
+  if (!a || !b) return;
+  if (a !== b) { toast('Select text inside one block at a time'); return; }
+  const id = a.dataset.seg;
+  const start = offsetIn(a, range.startContainer, range.startOffset), end = offsetIn(a, range.endContainer, range.endOffset);
+  const quote = (S.segText[id] || '').slice(start, end);
+  if (!quote.trim()) return;
+  const rect = range.getBoundingClientRect();
+  S.pending = {seg: id, start, end, quote};
+  rerenderSeg(id); // temporary highlight so the reviewer still sees what is selected
+  sel.removeAllRanges();
+  openPop(S.pending, rect);
+});
+function openPop(p, rect) {
+  S.pending = p;
+  const pop = $('#pop');
+  $('#pop-q').textContent = p.quote ? `"${p.quote}"` : '';
+  $('#pop-text').value = p.note || '';
+  pop.style.display = 'block';
+  const left = Math.min(window.scrollX + rect.left, window.scrollX + document.documentElement.clientWidth - 400);
+  pop.style.left = Math.max(8, left) + 'px';
+  pop.style.top = (window.scrollY + rect.bottom + 8) + 'px';
+  setTimeout(() => $('#pop-text').focus(), 0);
+}
+function closePop() {
+  const had = S.pending; S.pending = null; $('#pop').style.display = 'none';
+  if (had && had.seg && !had.id) rerenderSeg(had.seg);
+}
+async function savePop() {
+  const p = S.pending; const note = $('#pop-text').value.trim();
+  if (!p || !note) { toast('Type a note first'); return; }
+  const body = p.id ? {id: p.id, note} : {scenario_id: S.cur, segment: p.seg, quote: p.seg ? p.quote : '', start: p.seg ? p.start : null, end: p.seg ? p.end : null, note, kind: 'open_code'};
+  try { await api('/api/annotations/upsert', body); } catch (err) { toast('Save failed: ' + err.message); return; }
+  try { localStorage.setItem('hw4-last-note', JSON.stringify({...body, ts: Date.now()})); } catch (_) {}
+  S.pending = null; $('#pop').style.display = 'none';
+  await afterSave();
+}
+$('#pop-save').onclick = savePop;
+$('#pop-cancel').onclick = closePop;
+$('#pop-text').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); savePop(); }
+  if (e.key === 'Escape') closePop();
+});
+document.addEventListener('mousedown', e => { if ($('#pop').style.display === 'block' && !e.target.closest('#pop')) closePop(); });
+window.addEventListener('resize', layoutMargin);
+
+/* ---------- labels ---------- */
+function labelOf(mode, sid) { return (S.st.labels[mode] || {})[sid]; }
+function labelsPanel(sid) {
+  const ms = labelModes();
+  if (!ms.length) return `<div class="labels-panel"><h3>Labels</h3><div class="muted" style="font-size:13px">No failure modes yet. Labels open up after axial coding (Part D).</div></div>`;
+  return `<div class="labels-panel"><h3>Labels for this scenario <span class="muted" style="font-weight:400;font-size:12px">Fail = failure present (score 1), Pass = absent (score 0)</span></h3>
+    ${ms.map(m => { const l = labelOf(m.name, sid);
+      return `<div class="lrow" data-mode="${esc(m.name)}">
+        <div class="mono" title="${esc(m.definition || '')}">${esc(m.name)}${m.status !== 'final' ? ' <span class="muted">(candidate)</span>' : ''}</div>
+        <div class="seg-btn"><button class="fail ${l && l.label === 1 ? 'on' : ''}" data-l="1">Fail</button> <button class="pass ${l && l.label === 0 ? 'on' : ''}" data-l="0">Pass</button> <button data-l="">clear</button></div>
+        <input type="text" placeholder="evidence (quote or reason)" value="${esc(l ? l.evidence : '')}">
+        <div>${l ? (l.synced ? '<span class="synced">in Langfuse</span>' : '<span class="unsynced">local only</span>') : ''}</div></div>`; }).join('')}</div>`;
+}
+function wireLabelsPanel(root) {
+  root.querySelectorAll('.lrow').forEach(row => row.querySelectorAll('button[data-l]').forEach(btn => btn.onclick = async () => {
+    await saveLabel(S.cur, row.dataset.mode, btn.dataset.l, row.querySelector('input').value);
+    await afterSave();
+  }));
+}
+async function saveLabel(sid, mode, label, evidence) {
+  try {
+    const r = await api('/api/labels', {scenario_id: sid, mode, label: label === '' ? null : Number(label), evidence});
+    const row = (r.rows || [])[0];
+    if (row && !row.synced) toast('Saved locally. Langfuse: ' + (row.sync_note || 'not written'));
+  } catch (err) { toast('Label failed: ' + err.message); }
+}
+
+/* ---------- suggestions ---------- */
+async function decideOne(id, status, reasonArg) {
+  let reason = reasonArg || '';
+  if (status === 'rejected' && !reason) {
+    reason = prompt('Why reject this suggestion? (the boundary that excludes it)') || '';
+    if (!reason.trim()) { toast('A rejection needs a reason'); return; }
+  }
+  try { await api('/api/suggestions/decide', {id, status, reason}); } catch (err) { toast(err.message); return; }
+  await refreshState(true);
+  if (S.view === 'review') renderConv(true); else renderView();
+}
+
+/* ---------- other views ---------- */
+function switchView(v) {
+  S.view = v;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === v));
+  closePop();
+  if (v === 'review') { if (S.conv) renderConv(true); } else renderView();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => switchView(b.dataset.view));
+function renderView() { ({taxonomy: renderTaxonomy, labeling: renderLabeling, progress: renderProgress, suggestions: renderSuggestions}[S.view] || (() => {}))(); }
+function sidLink(sid) { return `<span class="link" data-open="${esc(sid)}">${esc(sid)}</span>`; }
+function wireLinks(root) {
+  root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openConv(el.dataset.open, el.dataset.ann));
+}
+
+function renderTaxonomy() {
+  const page = $('#tax-page');
+  const byId = Object.fromEntries(anns().map(a => [a.id, a]));
+  const used = new Set();
+  let h = `<h2>Taxonomy</h2><p class="muted">Modes are proposed from your notes. Inspect each supporting trace before accepting a definition.</p>`;
+  if (!modes().length) h += `<div class="card muted">No modes yet. They appear here after axial coding on your first batch.</div>`;
+  modes().forEach(m => {
+    (m.annotation_ids || []).forEach(i => used.add(i));
+    const supp = (m.annotation_ids || []).map(i => byId[i]).filter(Boolean);
+    const list = arr => (arr || []).map(sidLink).join(', ') || '<span class="muted">none yet</span>';
+    h += `<div class="card"><h3>${esc(m.name)} <span class="muted" style="font-size:12px;font-weight:400">${esc(m.status || 'candidate')}</span></h3>
+      <div class="kv"><b>Definition:</b> ${esc(m.definition || '')}</div>
+      ${m.boundary ? `<div class="kv"><b>Boundary:</b> ${esc(m.boundary)}</div>` : ''}
+      <div class="kv"><b>Requirement:</b> ${esc(m.requirement || 'not set')} · <b>Evaluator:</b> ${esc(m.evaluator || 'not set')}</div>
+      <div class="kv"><b>Positives:</b> ${list(m.positives)}</div>
+      <div class="kv"><b>Close negatives:</b> ${list(m.close_negatives)}</div>
+      <div class="kv"><b>Supporting notes (${supp.length}):</b></div>
+      <ul class="notelist">${supp.map(a => `<li data-open="${esc(a.scenario_id)}" data-ann="${a.id}"><b>${esc(a.scenario_id)}</b>: ${esc(a.note)}</li>`).join('')}</ul>
+      ${(m.revisions || []).length ? `<div class="kv"><b>Revisions:</b></div><ul style="font-size:13px">${m.revisions.map(r => `<li>${esc(r.ts || '')} ${esc(r.change || '')}${r.reason ? ' (reason: ' + esc(r.reason) + ')' : ''}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  });
+  const free = anns().filter(a => a.kind === 'open_code' && !used.has(a.id));
+  h += `<h3 style="margin-top:22px">Open codes not yet in any mode (${free.length})</h3>
+    <ul class="notelist">${free.map(a => `<li data-open="${esc(a.scenario_id)}" data-ann="${a.id}"><b>${esc(a.scenario_id)}</b>: ${esc(a.note)}</li>`).join('') || '<li class="muted">none</li>'}</ul>`;
+  page.innerHTML = h; wireLinks(page);
+}
+
+function renderLabeling() {
+  const page = $('#lab-page');
+  const ms = labelModes();
+  const rows = sampleIds().filter(isReviewed);
+  let h = `<h2>Labeling</h2><p class="muted">One present or absent decision per reviewed scenario and mode. Fail = failure present. Click a cell to set it; the value is written to every trace in the scenario.</p>`;
+  if (!ms.length) { page.innerHTML = h + `<div class="card muted">No modes yet.</div>`; return; }
+  if (!finalModes().length) h += `<p style="color:var(--bad);font-size:13px">No mode is marked final yet; showing candidate modes.</p>`;
+  h += `<label style="font-size:13px"><input type="checkbox" id="onlyinc" ${S.onlyInc ? 'checked' : ''}> only rows with empty cells</label>
+    <div class="grid-wrap"><table><tr><th>Scenario</th><th>Role</th>${ms.map(m => `<th class="mono" title="${esc(m.definition || '')}">${esc(m.name)}</th>`).join('')}</tr>`;
+  rows.forEach(sid => {
+    const cells = ms.map(m => labelOf(m.name, sid));
+    if (S.onlyInc && cells.every(Boolean)) return;
+    h += `<tr><td>${sidLink(sid)}</td><td>${esc(convSummary(sid)?.role || '')}</td>` + ms.map((m, i) => {
+      const l = cells[i];
+      const cls = !l ? 'empty' : l.label === 1 ? 'fail' : 'pass';
+      return `<td class="cell ${cls}" data-sid="${esc(sid)}" data-mode="${esc(m.name)}" title="${esc(l ? l.evidence : '')}">${!l ? 'set' : l.label === 1 ? 'Fail' : 'Pass'}${l && !l.synced ? ' *' : ''}</td>`;
+    }).join('') + `</tr>`;
+  });
+  h += `</table></div><p class="muted" style="font-size:12px">* saved locally, not yet in Langfuse (use Retry on the Progress view)</p>
+    <div class="card" id="cell-ed" style="display:none"></div>`;
+  page.innerHTML = h; wireLinks(page);
+  $('#onlyinc').onchange = e => { S.onlyInc = e.target.checked; renderLabeling(); };
+  page.querySelectorAll('td.cell').forEach(td => td.onclick = () => {
+    const l = labelOf(td.dataset.mode, td.dataset.sid);
+    const ed = $('#cell-ed'); ed.style.display = 'block';
+    ed.innerHTML = `<b>${esc(td.dataset.sid)}</b> · <span class="mono">${esc(td.dataset.mode)}</span>
+      <div style="margin:6px 0"><input type="text" id="ed-ev" placeholder="evidence (quote or reason)" value="${esc(l ? l.evidence : '')}"></div>
+      <button data-l="1">Fail (present)</button> <button data-l="0">Pass (absent)</button> <button data-l="">clear</button>`;
+    ed.scrollIntoView({block: 'nearest'});
+    ed.querySelectorAll('button').forEach(b => b.onclick = async () => {
+      await saveLabel(td.dataset.sid, td.dataset.mode, b.dataset.l, $('#ed-ev').value);
+      await refreshState(true); renderLabeling();
+    });
+  });
+}
+
+function renderProgress() {
+  const page = $('#prog-page');
+  const ids = sampleIds(), reviewed = ids.filter(isReviewed);
+  const nTraces = reviewed.reduce((n, s) => n + (convSummary(s)?.turn_count || 1), 0);
+  const ms = labelModes();
+  const cellsNeeded = reviewed.length * ms.length;
+  let filled = 0, unsynced = 0; const incomplete = [];
+  reviewed.forEach(sid => { let miss = 0; ms.forEach(m => { const l = labelOf(m.name, sid); if (l) { filled++; if (!l.synced) unsynced++; } else miss++; }); if (miss) incomplete.push(sid); });
+  const pct = Math.min(100, Math.round(100 * reviewed.length / 100));
+  let h = `<h2>Progress</h2>
+    <div class="card"><div class="kv"><b>${reviewed.length}</b> scenarios reviewed (${nTraces} traces) of ${ids.length} sampled. Target: 100 scenarios.</div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="kv muted">${ids.filter(isNoFailure).length} marked "no failure observed". ${ids.length - reviewed.length} sampled but not reviewed.</div></div>
+    <div class="card"><b>Batches</b><table style="margin-top:6px"><tr><th>Batch</th><th>Method</th><th>Size</th><th>Reviewed</th><th>No failure</th><th>Remaining</th></tr>
+      ${batches().map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.method || '')}</td><td>${b.items.length}</td><td>${b.items.filter(isReviewed).length}</td><td>${b.items.filter(isNoFailure).length}</td><td>${b.items.filter(s => !isReviewed(s)).map(sidLink).join(' ') || '0'}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">no batches yet</td></tr>'}</table></div>
+    <div class="card"><b>Labels</b>
+      <div class="kv">${filled} of ${cellsNeeded} scenario and mode judgments made (${ms.length} mode${ms.length === 1 ? '' : 's'}). ${unsynced} saved locally but not in Langfuse. <button id="retry">Retry Langfuse sync</button></div>
+      <div class="kv">Reviewed scenarios with empty label cells (${incomplete.length}): ${incomplete.slice(0, 60).map(sidLink).join(' ') || 'none'}${incomplete.length > 60 ? ' ...' : ''}</div>
+      ${ms.length ? `<table style="margin-top:6px"><tr><th>Mode</th><th>Fail</th><th>Pass</th><th>Sample fraction (Fail / labeled)</th></tr>
+        ${ms.map(m => { const v = Object.entries(S.st.labels[m.name] || {}).filter(([sid]) => reviewed.includes(sid)).map(([, x]) => x); const f = v.filter(x => x.label === 1).length, p = v.filter(x => x.label === 0).length;
+          return `<tr><td class="mono">${esc(m.name)}</td><td>${f}</td><td>${p}</td><td>${f + p ? (f / (f + p)).toFixed(2) : 'n/a'}</td></tr>`; }).join('')}</table>
+        <div class="kv muted" style="font-size:12px">Sample fractions, not prevalence: clustering and depth searches change the sample's makeup.</div>` : ''}
+    </div>
+    <div class="card"><b>Suggestions</b> <div class="kv">${pendingSugg().length} pending, ${sugg().filter(s => s.status === 'accepted').length} accepted, ${sugg().filter(s => s.status === 'rejected').length} rejected.</div></div>`;
+  page.innerHTML = h; wireLinks(page);
+  $('#retry').onclick = async () => { const r = await api('/api/labels/retry', {}); toast(`Pushed ${r.pushed}, failed ${r.failed}`); await refreshState(true); renderProgress(); };
+}
+
+function renderSuggestions() {
+  const page = $('#sugg-page');
+  const pend = pendingSugg(), done = sugg().filter(s => s.status === 'accepted' || s.status === 'rejected');
+  let h = `<h2>Suggestions</h2><p class="muted">Agent proposals are retrieval signals, not labels. Review each trace yourself, then accept or reject. A rejection needs a reason.</p>
+    <div class="card"><b>Pending (${pend.length})</b>
+    ${pend.length ? `<div style="margin:8px 0;display:flex;gap:6px;align-items:center"><label style="font-size:13px"><input type="checkbox" id="sel-all"> select all</label>
+      <button id="acc-sel">Accept selected</button><input type="text" id="rej-reason" placeholder="reason for rejecting the selected" style="max-width:340px"><button id="rej-sel">Reject selected</button></div>
+      <table><tr><th></th><th>Mode</th><th>Scenario</th><th>Quoted text</th><th>Why suggested</th><th>Source</th></tr>
+      ${pend.map(s => `<tr><td><input type="checkbox" class="sel" value="${esc(s.id)}"></td><td class="mono">${esc(s.mode || '')}</td><td>${sidLink(s.scenario_id)}</td><td>${esc(s.quote || '(whole conversation)')}</td><td>${esc(s.note || '')}${s.rationale ? '<br><span class="muted" style="font-size:12px">why: ' + esc(s.rationale) + '</span>' : ''}</td><td>${esc(s.source || 'agent')}${s.search_id ? ' · ' + esc(s.search_id) : ''}</td></tr>`).join('')}</table>` : '<div class="muted">nothing pending</div>'}
+    </div>
+    <div class="card"><b>Decided (${done.length})</b><table style="margin-top:6px"><tr><th>Decision</th><th>Mode</th><th>Scenario</th><th>Quoted text</th><th>Reason</th></tr>
+      ${done.map(s => `<tr><td>${esc(s.status)}</td><td class="mono">${esc(s.mode || '')}</td><td>${sidLink(s.scenario_id)}</td><td>${esc(s.quote || '')}</td><td>${esc(s.reviewer_reason || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">none yet</td></tr>'}</table></div>`;
+  page.innerHTML = h; wireLinks(page);
+  if (!pend.length) return;
+  const selected = () => [...page.querySelectorAll('.sel:checked')].map(x => x.value);
+  $('#sel-all').onchange = e => page.querySelectorAll('.sel').forEach(x => x.checked = e.target.checked);
+  $('#acc-sel').onclick = async () => { for (const id of selected()) await api('/api/suggestions/decide', {id, status: 'accepted'}); await refreshState(true); renderSuggestions(); };
+  $('#rej-sel').onclick = async () => {
+    const reason = $('#rej-reason').value.trim(); if (!reason) { toast('Type the reason first'); return; }
+    for (const id of selected()) await api('/api/suggestions/decide', {id, status: 'rejected', reason});
+    await refreshState(true); renderSuggestions();
+  };
+}
+
+/* ---------- start ---------- */
+(async () => {
+  await refreshState(true);
+  const ids = sampleIds();
+  const first = ids.find(s => !isReviewed(s)) || ids[0];
+  if (first) openConv(first);
+  else $('#main').innerHTML = `<div class="card">No sample yet. In Part B the first batch (15 uniform + 15 cluster representatives) is written to analysis/state/sample_manifest.json and shows up in the left column. To look around now, tick "show scenarios outside the sample".</div>`;
+  setInterval(() => refreshState(false).catch(() => {}), 5000);
+})();
+</script>
+</body>
+</html>

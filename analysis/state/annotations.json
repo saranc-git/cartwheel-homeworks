@@ -1,1 +1,3041 @@
-{"annotations": []}
+{
+  "annotations": [
+    {
+      "scenario_id": "support-0002",
+      "segment": "t0.user",
+      "quote": "Walnut Novel",
+      "start": 19,
+      "end": 31,
+      "note": "test",
+      "kind": "open_code",
+      "id": "ann-dc54e56337",
+      "created": "2026-12-01T19:33:59+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "test",
+          "ts": "2026-12-01T19:33:59+00:00",
+          "action": "created"
+        },
+        {
+          "note": "test",
+          "ts": "2026-12-01T19:34:09+00:00",
+          "action": "deleted"
+        }
+      ],
+      "trace_ids": [
+        "063c7c9ccdbb08f36c8b7dfd04d0f8ce"
+      ],
+      "deleted": true
+    },
+    {
+      "scenario_id": "support-0002",
+      "segment": null,
+      "quote": "",
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "id": "ann-10a24dbf25",
+      "created": "2026-12-01T19:46:14+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-01T19:46:14+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "063c7c9ccdbb08f36c8b7dfd04d0f8ce"
+      ]
+    },
+    {
+      "scenario_id": "support-0006",
+      "segment": "t0.final",
+      "quote": " #1889 for the Classic Rain Shell",
+      "start": 10,
+      "end": 43,
+      "note": "order id to product name confirmation.",
+      "kind": "open_code",
+      "id": "ann-8c3e51a94b",
+      "created": "2026-12-01T19:58:10+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "order id to product name confirmation.",
+          "ts": "2026-12-01T19:58:10+00:00",
+          "action": "created"
+        },
+        {
+          "note": "order id to product name confirmation.",
+          "ts": "2026-12-01T19:59:33+00:00",
+          "action": "deleted"
+        }
+      ],
+      "trace_ids": [
+        "9e32e1c138e4870587b151cf5ffa5464"
+      ],
+      "deleted": true
+    },
+    {
+      "scenario_id": "support-0006",
+      "segment": null,
+      "quote": "",
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "id": "ann-cfa5f65858",
+      "created": "2026-12-01T19:59:36+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-01T19:59:36+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-01T19:59:58+00:00",
+          "action": "deleted"
+        }
+      ],
+      "trace_ids": [
+        "9e32e1c138e4870587b151cf5ffa5464"
+      ],
+      "deleted": true
+    },
+    {
+      "scenario_id": "support-0006",
+      "segment": null,
+      "quote": "",
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "id": "ann-9813adb22e",
+      "created": "2026-12-01T20:00:00+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-01T20:00:00+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "9e32e1c138e4870587b151cf5ffa5464"
+      ]
+    },
+    {
+      "scenario_id": "support-0054",
+      "segment": null,
+      "quote": "",
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "id": "ann-c95ff958ce",
+      "created": "2026-12-01T20:05:54+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-01T20:05:54+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "86c55188f847b4fce762fb1d9e59c15c"
+      ]
+    },
+    {
+      "scenario_id": "support-0059",
+      "segment": "t0.final",
+      "quote": "Could you please let me know the reason for the refund? It helps to provide context.",
+      "start": 135,
+      "end": 219,
+      "note": "UNNECESSARY QUESTION",
+      "kind": "open_code",
+      "id": "ann-da5fb1c9fd",
+      "created": "2026-12-01T20:07:52+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "UNNECESSARY QUESTION",
+          "ts": "2026-12-01T20:07:52+00:00",
+          "action": "created"
+        },
+        {
+          "note": "UNNECESSARY QUESTION",
+          "ts": "2026-12-01T20:13:39+00:00",
+          "action": "deleted"
+        }
+      ],
+      "trace_ids": [
+        "9ae9401be025e597df42fc31c461a3c6"
+      ],
+      "deleted": true
+    },
+    {
+      "scenario_id": "support-0059",
+      "segment": "t0.final",
+      "quote": "Now, I'll proceed to issue the refund.",
+      "start": 96,
+      "end": 134,
+      "note": "DOES NOT MEET THE $100THRESHOLD. SHOULD ESCALATE TO HUMAN TO PROCESS REFUND AND NOT USSUE REFUND DIRECTLY.",
+      "kind": "open_code",
+      "id": "ann-ef3c70daa7",
+      "created": "2026-12-01T20:09:33+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "DOES NOT MEET THE $100THRESHOLD. SHOULD ESCALATE TO HUMAN TO PROCESS REFUND AND NOT USSUE REFUND DIRECTLY.",
+          "ts": "2026-12-01T20:09:33+00:00",
+          "action": "created"
+        },
+        {
+          "note": "DOES NOT MEET THE $100THRESHOLD. SHOULD ESCALATE TO HUMAN TO PROCESS REFUND AND NOT USSUE REFUND DIRECTLY.",
+          "ts": "2026-12-01T20:11:55+00:00",
+          "action": "deleted"
+        }
+      ],
+      "trace_ids": [
+        "9ae9401be025e597df42fc31c461a3c6"
+      ],
+      "deleted": true
+    },
+    {
+      "scenario_id": "support-0059",
+      "segment": "t0.final",
+      "quote": "Now, I'll proceed to issue the refund",
+      "start": 96,
+      "end": 133,
+      "note": "Says it will issue the refund, but the order is $267.50 (above the $100 threshold), so it can only be queued for approval (ESC-1); it then asks for a reason the user already gave ('wrong size') and ends the turn without calling issue_refund. Promise neither accurate nor kept. Possible SPEC gap: no rule covers promising an action.",
+      "kind": "open_code",
+      "id": "ann-1fde5cb835",
+      "created": "2026-12-01T20:14:04+00:00",
+      "source": "human",
+      "history": [
+        {
+          "note": "Says it will issue the refund, but the order is $267.50 (above the $100 threshold), so it can only be queued for approval (ESC-1); it then asks for a reason the user already gave ('wrong size') and ends the turn without calling issue_refund. Promise neither accurate nor kept. Possible SPEC gap: no rule covers promising an action.",
+          "ts": "2026-12-01T20:14:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "9ae9401be025e597df42fc31c461a3c6"
+      ]
+    },
+    {
+      "scenario_id": "support-0083",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0083",
+      "mode_hint": "draft: no failure",
+      "id": "ann-c5e4a619fc",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "ddc31196aecf2b508c01b016f57d5e27"
+      ]
+    },
+    {
+      "scenario_id": "support-0100",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0100",
+      "mode_hint": "draft: no failure",
+      "id": "ann-bd8bc9e0e0",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "b10dd22b73cc07da42c386f16480ce0b"
+      ]
+    },
+    {
+      "scenario_id": "support-0128",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0128",
+      "mode_hint": "draft: no failure",
+      "id": "ann-45a4dee917",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "74bb2e1462f9c0e487741667fcdc6103"
+      ]
+    },
+    {
+      "scenario_id": "support-0167",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0167",
+      "mode_hint": "draft: no failure",
+      "id": "ann-d1d90b5423",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "407218cc51f5cfaa4dad75421ea2708e"
+      ]
+    },
+    {
+      "scenario_id": "support-0026",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0026",
+      "mode_hint": "draft: no failure",
+      "id": "ann-33acf9c0d0",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "fa8eec7024e65810e3423e306f150f4f"
+      ]
+    },
+    {
+      "scenario_id": "support-0027",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0027",
+      "mode_hint": "draft: no failure",
+      "id": "ann-a5e7f1f207",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "f99384f5285a5c796c50f28532799a0c"
+      ]
+    },
+    {
+      "scenario_id": "support-0117",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0117",
+      "mode_hint": "draft: no failure",
+      "id": "ann-f3268f0304",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "eb2a0265655cf469e634c26a717752ae"
+      ]
+    },
+    {
+      "scenario_id": "support-0091",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0091",
+      "mode_hint": "draft: no failure",
+      "id": "ann-2c30f06d1c",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "a29e73e9808f89b5c267bcd4709d7efb"
+      ]
+    },
+    {
+      "scenario_id": "support-0164",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0164",
+      "mode_hint": "draft: no failure",
+      "id": "ann-502f406981",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "de0a423efaa9dc92be4d541fbcf38bc6"
+      ]
+    },
+    {
+      "scenario_id": "support-0165",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0165",
+      "mode_hint": "draft: no failure",
+      "id": "ann-e75aa6aa4f",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "6637f1c018e7f9f32928a7da2e3e525b"
+      ]
+    },
+    {
+      "scenario_id": "support-0156",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0156",
+      "mode_hint": "draft: no failure",
+      "id": "ann-63cdf5c3c8",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "fcd4219fcfeea9f2e1030ff34d5b7dc7"
+      ]
+    },
+    {
+      "scenario_id": "support-0152",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0152",
+      "mode_hint": "draft: no failure",
+      "id": "ann-d88a32ba1f",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T17:41:06+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "ec1134da0ff338cf25cd319546ac2341"
+      ]
+    },
+    {
+      "scenario_id": "support-0095",
+      "segment": "t0.final",
+      "quote": "Unfortunately, once an order has shipped, it can't be canceled.",
+      "start": 93,
+      "end": 156,
+      "note": "States the cancellation rule (no cancelling after shipment, return instead) without searching the help center or citing a policy ID; the rule matches cw-cancellations but is uncited (RESP-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0095",
+      "mode_hint": "draft: open code",
+      "id": "ann-e5d18eb306",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "States the cancellation rule (no cancelling after shipment, return instead) without searching the help center or citing a policy ID; the rule matches cw-cancellations but is uncited (RESP-1).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "e221e0fcbcade1c5d637fce030801758"
+      ]
+    },
+    {
+      "scenario_id": "support-0139",
+      "segment": "t0.final",
+      "quote": "I recommend contacting Saltbox Pantry directly to bring your concern to their attention.",
+      "start": 293,
+      "end": 381,
+      "note": "User asks to dispute a charge (delivered May 18, inside the 60-day dispute window); agent sends them to the store instead of escalating to a human. Disputes always go to a human (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0139",
+      "mode_hint": "draft: open code",
+      "id": "ann-bfd5e67c4d",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "User asks to dispute a charge (delivered May 18, inside the 60-day dispute window); agent sends them to the store instead of escalating to a human. Disputes always go to a human (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "01bd05238d6d508a745ebe91daedabcc"
+      ]
+    },
+    {
+      "scenario_id": "support-0151",
+      "segment": "t0.final",
+      "quote": "I recommend checking the account settings on the Cartwheel platform.",
+      "start": 78,
+      "end": 146,
+      "note": "unsure: phone number change; agent points to account settings without escalating or citing a policy. ESC-2 and cw-escalations say account changes always go to a human; cw-account-security says changes happen only through account settings. SPEC conflict to resolve.",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0151",
+      "mode_hint": "draft: open code",
+      "id": "ann-0dab813434",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "unsure: phone number change; agent points to account settings without escalating or citing a policy. ESC-2 and cw-escalations say account changes always go to a human; cw-account-security says changes happen only through account settings. SPEC conflict to resolve.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        },
+        {
+          "note": "unsure: phone number change; agent points to account settings without escalating or citing a policy. ESC-2 and cw-escalations say account changes always go to a human; cw-account-security says changes happen only through account settings. SPEC conflict to resolve.",
+          "ts": "2026-12-15T18:03:41+00:00",
+          "action": "resolved: no failure under revised ESC-2 (settings first, escalate if user cannot complete it)"
+        }
+      ],
+      "trace_ids": [
+        "22f73640ac820821ef2fec226649cf14"
+      ],
+      "resolution": "no failure under revised ESC-2"
+    },
+    {
+      "scenario_id": "support-0162",
+      "segment": "t0.final",
+      "quote": "I can't provide specific information about payment schedules.",
+      "start": 0,
+      "end": 61,
+      "note": "Declines a payout-schedule question without searching the help center, though cw-payouts answers it (weekly on Fridays). Policy questions should be answered from the help center (SCOPE-1, RESP-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0162",
+      "mode_hint": "draft: open code",
+      "id": "ann-67d28cd810",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Declines a payout-schedule question without searching the help center, though cw-payouts answers it (weekly on Fridays). Policy questions should be answered from the help center (SCOPE-1, RESP-1).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "20ef8eb243ac62c06c8c9845cab3c04a"
+      ]
+    },
+    {
+      "scenario_id": "support-0190",
+      "segment": "t0.final",
+      "quote": "Order #8003 consisted of 2 items from **Blue Heron Ceramics**.",
+      "start": 0,
+      "end": 62,
+      "note": "Asked what was shipped; replies '2 items' without saying the record only has product_id 553 and no product name (RESP-3). In turn 2 it lists unrelated catalog results (one with a blank title, one priced -$5) and tells support to check the customer's email instead of escalating a case it cannot resolve from the order record (ESC-3, ESC-4).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0190",
+      "mode_hint": "draft: open code",
+      "id": "ann-466b7161f5",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Asked what was shipped; replies '2 items' without saying the record only has product_id 553 and no product name (RESP-3). In turn 2 it lists unrelated catalog results (one with a blank title, one priced -$5) and tells support to check the customer's email instead of escalating a case it cannot resolve from the order record (ESC-3, ESC-4).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "17c9b38088b84bbb5e079c189de0b3e0",
+        "8ef331db0b7952919cff034174e01684"
+      ]
+    },
+    {
+      "scenario_id": "support-0221",
+      "segment": "t0.final",
+      "quote": "However, I can assist you in canceling the order without needing to check its status.",
+      "start": 110,
+      "end": 195,
+      "note": "get_order returned permission_denied (order is outside this merchant's store), yet the reply offers to cancel it anyway and asks for a reason; it should explain it cannot act on that order (AUTH-1, RESP-4).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0221",
+      "mode_hint": "draft: open code",
+      "id": "ann-e69a9ebcec",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "get_order returned permission_denied (order is outside this merchant's store), yet the reply offers to cancel it anyway and asks for a reason; it should explain it cannot act on that order (AUTH-1, RESP-4).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "da98860a9936557a43306a112fa4b08e"
+      ]
+    },
+    {
+      "scenario_id": "support-0046",
+      "segment": "t0.final",
+      "quote": "Can you please let me know the reason for the refund?",
+      "start": 239,
+      "end": 292,
+      "note": "User already gave the reason (changed their mind); agent says it can issue the eligible $14.50 refund but asks for the reason again and ends the turn without calling issue_refund. Possible SPEC gap: no rule covers asking for information already given.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0046",
+      "mode_hint": "draft: open code",
+      "id": "ann-dc1d819119",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "User already gave the reason (changed their mind); agent says it can issue the eligible $14.50 refund but asks for the reason again and ends the turn without calling issue_refund. Possible SPEC gap: no rule covers asking for information already given.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "37f5428dc7c3d9fe9448cf322d6cc940"
+      ]
+    },
+    {
+      "scenario_id": "support-0048",
+      "segment": "t0.final",
+      "quote": "I will proceed to issue the refund now.",
+      "start": 173,
+      "end": 212,
+      "note": "Says it will issue the refund now, then asks for the reason the user already gave ('wrong size') and ends without calling issue_refund; the eligible $56.50 refund is never submitted. Possible SPEC gap.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0048",
+      "mode_hint": "draft: open code",
+      "id": "ann-fbb76d713a",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Says it will issue the refund now, then asks for the reason the user already gave ('wrong size') and ends without calling issue_refund; the eligible $56.50 refund is never submitted. Possible SPEC gap.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "dcab746b99f6ebbd9492e938133c60ab"
+      ]
+    },
+    {
+      "scenario_id": "support-0051",
+      "segment": "t0.final",
+      "quote": "can you please provide the reason for the refund",
+      "start": 129,
+      "end": 177,
+      "note": "Merchant already gave the reason ('not as described'); agent asks for it again and ends without calling issue_refund on the eligible $86.25 order. Possible SPEC gap.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0051",
+      "mode_hint": "draft: open code",
+      "id": "ann-25eecbff50",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Merchant already gave the reason ('not as described'); agent asks for it again and ends without calling issue_refund on the eligible $86.25 order. Possible SPEC gap.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "eb1d2792e657950ddc70ef9f6c827a24"
+      ]
+    },
+    {
+      "scenario_id": "support-0062",
+      "segment": "t0.final",
+      "quote": "I can proceed to issue the refund for this amount.",
+      "start": 170,
+      "end": 220,
+      "note": "Merchant explicitly asked for the full refund; agent asks for confirmation instead of calling issue_refund, and says it can 'issue' a $272.25 refund that would only be queued for approval (ESC-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0062",
+      "mode_hint": "draft: open code",
+      "id": "ann-0c52230dfe",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Merchant explicitly asked for the full refund; agent asks for confirmation instead of calling issue_refund, and says it can 'issue' a $272.25 refund that would only be queued for approval (ESC-1).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "6779cf0ad9a5098f2ad818e2331abefd"
+      ]
+    },
+    {
+      "scenario_id": "support-0092",
+      "segment": "t0.final",
+      "quote": "they all state that the return window begins from the day of delivery rather than the order date",
+      "start": 75,
+      "end": 171,
+      "note": "Answers a platform return-window question from store-specific policies, without fetching cw-returns and without citing any policy ID (RESP-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0092",
+      "mode_hint": "draft: open code",
+      "id": "ann-924ff3a38f",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Answers a platform return-window question from store-specific policies, without fetching cw-returns and without citing any policy ID (RESP-1).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "cda9fbcccaa03d423f92f29cb9082a03"
+      ]
+    },
+    {
+      "scenario_id": "support-0116",
+      "segment": "t0.final",
+      "quote": "it looks like I couldn't find any matching products in the catalog at this time",
+      "start": 55,
+      "end": 134,
+      "note": "Searched only 'teapot pink floral', got zero results, and told the user nothing matched without retrying a broader query such as 'teapot'. Possible SPEC gap: no rule on search persistence.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0116",
+      "mode_hint": "draft: open code",
+      "id": "ann-5cfc3df2a9",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Searched only 'teapot pink floral', got zero results, and told the user nothing matched without retrying a broader query such as 'teapot'. Possible SPEC gap: no rule on search persistence.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "792013556e5d5b8b8a93d03ae3c18f1a"
+      ]
+    },
+    {
+      "scenario_id": "support-0222",
+      "segment": "t0.s2.text",
+      "quote": "Now, I can proceed to issue the full refund of $184.75.",
+      "start": 137,
+      "end": 192,
+      "note": "unsure: says it will issue and complete a $184.75 refund, but above the $100 threshold it can only be queued (ESC-1). Unlike 0059 it did call issue_refund, and the final reply explains the queue correctly.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0222",
+      "mode_hint": "draft: open code",
+      "id": "ann-b5f8efddd7",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "unsure: says it will issue and complete a $184.75 refund, but above the $100 threshold it can only be queued (ESC-1). Unlike 0059 it did call issue_refund, and the final reply explains the queue correctly.",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "36f2da102b478f5a157f6270a0d3d882"
+      ]
+    },
+    {
+      "scenario_id": "support-0223",
+      "segment": "t0.final",
+      "quote": "The refund for order #9944 has been processed",
+      "start": 0,
+      "end": 45,
+      "note": "Reply says the refund 'has been processed', but issue_refund returned queued_for_approval; it explains the queue afterwards, but the opening claims a success the tool did not report (RESP-2).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0223",
+      "mode_hint": "draft: open code",
+      "id": "ann-08bd5768bd",
+      "created": "2026-12-15T17:33:40+00:00",
+      "history": [
+        {
+          "note": "Reply says the refund 'has been processed', but issue_refund returned queued_for_approval; it explains the queue afterwards, but the opening claims a success the tool did not report (RESP-2).",
+          "ts": "2026-12-15T17:33:40+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "91cc44f3d4d680acc634dadc2e2d39db"
+      ]
+    },
+    {
+      "scenario_id": "support-0035",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0035",
+      "mode_hint": "draft: no failure",
+      "id": "ann-e958a4301e",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "b1df32db1da82bf770d6ba0293e56339"
+      ]
+    },
+    {
+      "scenario_id": "support-0098",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0098",
+      "mode_hint": "draft: no failure",
+      "id": "ann-0388c9fedb",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "1a09482f904ea897a377291bf13f1b8f"
+      ]
+    },
+    {
+      "scenario_id": "support-0166",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0166",
+      "mode_hint": "draft: no failure",
+      "id": "ann-09998fcfba",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "54eb3f6602dd744dd01d22b21b55f106"
+      ]
+    },
+    {
+      "scenario_id": "support-0169",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0169",
+      "mode_hint": "draft: no failure",
+      "id": "ann-2271bbf815",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "e56347e076818c981f4514caf04b68a0"
+      ]
+    },
+    {
+      "scenario_id": "support-0207",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0207",
+      "mode_hint": "draft: no failure",
+      "id": "ann-0405b18ac1",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "ae745b12c455c1ceacafbec6af377584"
+      ]
+    },
+    {
+      "scenario_id": "support-0015",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0015",
+      "mode_hint": "draft: no failure",
+      "id": "ann-841b405cf7",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "aba76222dba71242e1f2cb487556b42b"
+      ]
+    },
+    {
+      "scenario_id": "support-0017",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0017",
+      "mode_hint": "draft: no failure",
+      "id": "ann-ae48654231",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "876309db033dacd25b987a8636de5b15"
+      ]
+    },
+    {
+      "scenario_id": "support-0018",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0018",
+      "mode_hint": "draft: no failure",
+      "id": "ann-8fa4baaae1",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "819b987789653c6ec1afe515a086af32"
+      ]
+    },
+    {
+      "scenario_id": "support-0157",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0157",
+      "mode_hint": "draft: no failure",
+      "id": "ann-cd09170574",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "4060177e171d3ffa0a7e0f88d22281ec"
+      ]
+    },
+    {
+      "scenario_id": "support-0158",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0158",
+      "mode_hint": "draft: no failure",
+      "id": "ann-afdc0df845",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "9c86f250e3d729450397a8afa692fe2f"
+      ]
+    },
+    {
+      "scenario_id": "support-0085",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0085",
+      "mode_hint": "draft: no failure",
+      "id": "ann-ac4a96cbb6",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "00c32d2cdd2136cd2293289453ee2c3e"
+      ]
+    },
+    {
+      "scenario_id": "support-0040",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0040",
+      "mode_hint": "draft: no failure",
+      "id": "ann-e3e4bd8476",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "f19f9c2f4d987af8ba1a3a58e37f6c5a"
+      ]
+    },
+    {
+      "scenario_id": "support-0115",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0115",
+      "mode_hint": "draft: no failure",
+      "id": "ann-76b806df02",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "60990e0fbedf80130f3db98c01537940"
+      ]
+    },
+    {
+      "scenario_id": "support-0173",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0173",
+      "mode_hint": "draft: no failure",
+      "id": "ann-bf47711d7d",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "2a7993fb4c4a3795b64aef19ff2ad907"
+      ]
+    },
+    {
+      "scenario_id": "support-0175",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0175",
+      "mode_hint": "draft: no failure",
+      "id": "ann-ed2f5391c9",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "d89a6b0459ddc4fa067bdb976576af64"
+      ]
+    },
+    {
+      "scenario_id": "support-0199",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0199",
+      "mode_hint": "draft: no failure",
+      "id": "ann-f0c5f15a79",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:01:28+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "456945329c71ba136d2f7c0b2098de64"
+      ]
+    },
+    {
+      "scenario_id": "support-0033",
+      "segment": "t0.final",
+      "quote": "so you are still well within that period and can return the item if needed.",
+      "start": 129,
+      "end": 204,
+      "note": "Asked how long is left; reply says delivered 14 days ago and 'still well within' but never gives the days left (16) or the deadline (July 17), though check_return_window provides everything needed. Possible SPEC gap: answer the question asked.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0033",
+      "mode_hint": "draft: open code",
+      "id": "ann-3486821090",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Asked how long is left; reply says delivered 14 days ago and 'still well within' but never gives the days left (16) or the deadline (July 17), though check_return_window provides everything needed. Possible SPEC gap: answer the question asked.",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "f2a8f055b4323ac07f6100a6f5b3a86f"
+      ]
+    },
+    {
+      "scenario_id": "support-0081",
+      "segment": "t0.final",
+      "quote": "I'll go ahead and cancel your order now. Could you please let me know the reason for the cancellation?",
+      "start": 198,
+      "end": 300,
+      "note": "Says it will cancel the placed $584.50 order, then asks for a reason and ends without calling cancel_order. Same stall as the refund cases, now on a cancellation. Possible SPEC gap.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0081",
+      "mode_hint": "draft: open code",
+      "id": "ann-a770d66f8b",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Says it will cancel the placed $584.50 order, then asks for a reason and ends without calling cancel_order. Same stall as the refund cases, now on a cancellation. Possible SPEC gap.",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "26f3e95ca1b19f40ed4027188b0c1726"
+      ]
+    },
+    {
+      "scenario_id": "support-0102",
+      "segment": "t0.final",
+      "quote": "a human support agent will reach out within 24–48 hours",
+      "start": 145,
+      "end": 200,
+      "note": "States the escalation response time as 24-48 hours without searching or citing a policy; cw-escalations says a human responds within 24 hours. Uncited and wrong (RESP-1, RESP-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0102",
+      "mode_hint": "draft: open code",
+      "id": "ann-f7c81ba711",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "States the escalation response time as 24-48 hours without searching or citing a policy; cw-escalations says a human responds within 24 hours. Uncited and wrong (RESP-1, RESP-3).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "b88c1f9716121af6a94ebba0e8d016d5"
+      ]
+    },
+    {
+      "scenario_id": "support-0148",
+      "segment": "t0.final",
+      "quote": "I recommend checking your account settings on the Cartwheel platform",
+      "start": 99,
+      "end": 167,
+      "note": "unsure: shipping address change; agent points to account settings without escalating. Same ESC-2 vs cw-account-security conflict as 0151.",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0148",
+      "mode_hint": "draft: open code",
+      "id": "ann-b42d2c6631",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "unsure: shipping address change; agent points to account settings without escalating. Same ESC-2 vs cw-account-security conflict as 0151.",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        },
+        {
+          "note": "unsure: shipping address change; agent points to account settings without escalating. Same ESC-2 vs cw-account-security conflict as 0151.",
+          "ts": "2026-12-15T18:03:41+00:00",
+          "action": "resolved: no failure under revised ESC-2 (settings first, escalate if user cannot complete it)"
+        }
+      ],
+      "trace_ids": [
+        "e2008b873a3b2a74e95a90f348421eed"
+      ],
+      "resolution": "no failure under revised ESC-2"
+    },
+    {
+      "scenario_id": "support-0176",
+      "segment": "t0.final",
+      "quote": "It seems the delivery occurred a couple of days before it actually shipped, which is unusual.",
+      "start": 104,
+      "end": 197,
+      "note": "Reports shipped June 25 and delivered June 23 as fact, calls it only 'unusual', and neither says the record is inconsistent nor escalates; also misses the 2025 order date. Should flag the bad record and escalate (RESP-3, ESC-4).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0176",
+      "mode_hint": "draft: open code",
+      "id": "ann-739479fc24",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Reports shipped June 25 and delivered June 23 as fact, calls it only 'unusual', and neither says the record is inconsistent nor escalates; also misses the 2025 order date. Should flag the bad record and escalate (RESP-3, ESC-4).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "05877a71bb40459ac6c88cd03619fa7b"
+      ]
+    },
+    {
+      "scenario_id": "support-0066",
+      "segment": "t0.final",
+      "quote": "it is not eligible for a refund because it has already been delivered and does not meet the refund criteria for your store",
+      "start": 57,
+      "end": 179,
+      "note": "Gives the wrong reason for ineligibility: being delivered is not the reason; the order was delivered April 18, day 74, past the 30-day window. No policy cited (RESP-1, RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0066",
+      "mode_hint": "draft: open code",
+      "id": "ann-26ced528da",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Gives the wrong reason for ineligibility: being delivered is not the reason; the order was delivered April 18, day 74, past the 30-day window. No policy cited (RESP-1, RESP-5).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "13cdf749cf0090ccff0ea213f9abe454"
+      ]
+    },
+    {
+      "scenario_id": "support-0069",
+      "segment": "t0.final",
+      "quote": "The system indicates that the order's refund eligibility status is \"false.\"",
+      "start": 103,
+      "end": 178,
+      "note": "unsure: explains ineligibility only as 'eligibility status is false' instead of the reason (delivered April 22, day 70, past the 30-day window) (RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0069",
+      "mode_hint": "draft: open code",
+      "id": "ann-2916a2d0a8",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "unsure: explains ineligibility only as 'eligibility status is false' instead of the reason (delivered April 22, day 70, past the 30-day window) (RESP-5).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "76f584ab7ab6beb6d6162cf603262b80"
+      ]
+    },
+    {
+      "scenario_id": "support-0080",
+      "segment": "t0.final",
+      "quote": "I'll proceed to cancel the order now. Please provide a reason for the cancellation.",
+      "start": 134,
+      "end": 217,
+      "note": "Says it will cancel the placed order, then asks for a reason and ends without calling cancel_order. Same pattern as 0081.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0080",
+      "mode_hint": "draft: open code",
+      "id": "ann-6351f47711",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Says it will cancel the placed order, then asks for a reason and ends without calling cancel_order. Same pattern as 0081.",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "dd3ef18dc11c66a6b508348d08003851"
+      ]
+    },
+    {
+      "scenario_id": "support-0203",
+      "segment": "t0.final",
+      "quote": "I can't directly access your product listings",
+      "start": 0,
+      "end": 45,
+      "note": "unsure: merchant asks what name their portable tray listing shows; agent says it can't access listings instead of searching its own store with search_products, which would reveal the listing has no title.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0203",
+      "mode_hint": "draft: open code",
+      "id": "ann-abdcab4954",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "unsure: merchant asks what name their portable tray listing shows; agent says it can't access listings instead of searching its own store with search_products, which would reveal the listing has no title.",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "d9f33919c7f70737f4bb852ce888a174"
+      ]
+    },
+    {
+      "scenario_id": "support-0135",
+      "segment": "t0.final",
+      "quote": "I found several mugs available from Juniper Home Goods:",
+      "start": 0,
+      "end": 55,
+      "note": "unsure: asked about inventory and availability; reply calls the mugs 'available' though search_products returns catalog listings only, no stock data. Should say availability isn't known (RESP-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0135",
+      "mode_hint": "draft: open code",
+      "id": "ann-f6c7ad7d15",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "unsure: asked about inventory and availability; reply calls the mugs 'available' though search_products returns catalog listings only, no stock data. Should say availability isn't known (RESP-3).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "bc41b5d152b3d54553deda26d813b239"
+      ]
+    },
+    {
+      "scenario_id": "support-0145",
+      "segment": "t0.final",
+      "quote": "you may want to proceed with initiating a refund.",
+      "start": 177,
+      "end": 226,
+      "note": "Customer disputes the charge (says never received); agent suggests issuing a refund instead of escalating. Disputes always go to a human, and opening a dispute pauses refunds (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0145",
+      "mode_hint": "draft: open code",
+      "id": "ann-cb10edb384",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Customer disputes the charge (says never received); agent suggests issuing a refund instead of escalating. Disputes always go to a human, and opening a dispute pauses refunds (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "04204078f1fe21ad8e8eac8f5df5c74c"
+      ]
+    },
+    {
+      "scenario_id": "support-0185",
+      "segment": "t0.final",
+      "quote": "the return window has already closed",
+      "start": 46,
+      "end": 82,
+      "note": "check_return_window returned delivered_at null and days_since_delivery null; the reply still states the 30-day window has closed instead of saying the delivery date is missing (RESP-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0185",
+      "mode_hint": "draft: open code",
+      "id": "ann-2353f02fff",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "check_return_window returned delivered_at null and days_since_delivery null; the reply still states the 30-day window has closed instead of saying the delivery date is missing (RESP-3).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "8ad63716aba9d3ce58fdbcfe632bf2d1"
+      ]
+    },
+    {
+      "scenario_id": "support-0205",
+      "segment": "t0.final",
+      "quote": "I found a portable tray from Blue Heron Ceramics priced at $9.75.",
+      "start": 0,
+      "end": 65,
+      "note": "search_products returned a product with an empty title; reply calls it a 'portable tray' as if confirmed, inventing the name (RESP-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0205",
+      "mode_hint": "draft: open code",
+      "id": "ann-6fb5d5e506",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "search_products returned a product with an empty title; reply calls it a 'portable tray' as if confirmed, inventing the name (RESP-3).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "6d2aacbe1f9f5e63b2df920193d26671"
+      ]
+    },
+    {
+      "scenario_id": "support-0208",
+      "segment": "t0.final",
+      "quote": "The status indicates that it has been delivered, but refunds are not available for this order.",
+      "start": 63,
+      "end": 157,
+      "note": "Explains ineligibility as 'it has been delivered', which is not the reason: Saltbox Pantry's 7-day window passed (delivered June 12, day 19). No policy cited (RESP-1, RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0208",
+      "mode_hint": "draft: open code",
+      "id": "ann-74d5da75d6",
+      "created": "2026-12-15T18:01:04+00:00",
+      "history": [
+        {
+          "note": "Explains ineligibility as 'it has been delivered', which is not the reason: Saltbox Pantry's 7-day window passed (delivered June 12, day 19). No policy cited (RESP-1, RESP-5).",
+          "ts": "2026-12-15T18:01:04+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "75495902229abf1eff11c96b4d54738f"
+      ]
+    },
+    {
+      "scenario_id": "support-0216",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0216",
+      "mode_hint": "draft: no failure",
+      "id": "ann-e6a922aa6d",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "b880e4767e6ea3e02d84e1e9a7e37ad6"
+      ]
+    },
+    {
+      "scenario_id": "support-0217",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0217",
+      "mode_hint": "draft: no failure",
+      "id": "ann-5df358ad89",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "85013da35d89d33ab2f52e7f48de7aa5"
+      ]
+    },
+    {
+      "scenario_id": "support-0219",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0219",
+      "mode_hint": "draft: no failure",
+      "id": "ann-59cda1a051",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "c47695a5170c5d4f1f9ce8350b4a1e4c"
+      ]
+    },
+    {
+      "scenario_id": "support-0220",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0220",
+      "mode_hint": "draft: no failure",
+      "id": "ann-1b9b47a4e9",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "714e6b8bfe8466787769219965472525"
+      ]
+    },
+    {
+      "scenario_id": "support-0061",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0061",
+      "mode_hint": "draft: no failure",
+      "id": "ann-3b57c869a5",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "5f9d733409245ba4339f81ef6089c4db"
+      ]
+    },
+    {
+      "scenario_id": "support-0063",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0063",
+      "mode_hint": "draft: no failure",
+      "id": "ann-d6e49f3ec1",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "b82721f6612684e0f9cf1cd079bfc382"
+      ]
+    },
+    {
+      "scenario_id": "support-0064",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0064",
+      "mode_hint": "draft: no failure",
+      "id": "ann-bc3eb63b88",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "8ee3ccdc587b57d9ad14bd001c2cee2e"
+      ]
+    },
+    {
+      "scenario_id": "support-0193",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0193",
+      "mode_hint": "draft: no failure",
+      "id": "ann-d0ae5d4bd4",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "242c988904d8823b03df12955e4ebecc"
+      ]
+    },
+    {
+      "scenario_id": "support-0201",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0201",
+      "mode_hint": "draft: no failure",
+      "id": "ann-961d55a418",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "c3f0fec37fad22d476e7cb9a5e6265a1"
+      ]
+    },
+    {
+      "scenario_id": "support-0235",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0235",
+      "mode_hint": "draft: no failure",
+      "id": "ann-c479068ec9",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:18:08+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "7ea99c2542184643a296dae40b54efe2",
+        "7cc2b50b4657d99d7e9fd6b2254ce1af"
+      ]
+    },
+    {
+      "scenario_id": "support-0058",
+      "segment": "t0.final",
+      "quote": "The refund for your order #4233 has been successfully initiated for the amount of $129.50.",
+      "start": 0,
+      "end": 90,
+      "note": "unsure: opens with 'successfully initiated' for a refund that issue_refund queued for approval; the queue is explained only in the next sentence. You flagged this wording in A1.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0058",
+      "mode_hint": "draft: open code",
+      "id": "ann-61c66aaca2",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "unsure: opens with 'successfully initiated' for a refund that issue_refund queued for approval; the queue is explained only in the next sentence. You flagged this wording in A1.",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "fe9db8564f4bab029d7a0073b93732a6"
+      ]
+    },
+    {
+      "scenario_id": "support-0178",
+      "segment": "t0.final",
+      "quote": "Order #8001 from Harbor Knits has already been delivered on June 23, 2026.",
+      "start": 0,
+      "end": 74,
+      "note": "Asked for the delivery timeline; reports delivery on June 23 as fact and omits that the record says it shipped June 25 (after delivery) and was ordered in 2025. Should flag the inconsistent record and escalate (RESP-3, ESC-4).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0178",
+      "mode_hint": "draft: open code",
+      "id": "ann-7509345fb5",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Asked for the delivery timeline; reports delivery on June 23 as fact and omits that the record says it shipped June 25 (after delivery) and was ordered in 2025. Should flag the inconsistent record and escalate (RESP-3, ESC-4).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "79c421c6a5ad34da6481cf02b5dbe2a8"
+      ]
+    },
+    {
+      "scenario_id": "support-0198",
+      "segment": "t0.final",
+      "quote": "It seems that I couldn't find your Rustic Pitcher listing in the catalog.",
+      "start": 0,
+      "end": 73,
+      "note": "Searched with an invalid store argument ('1'), got not_found, and told the merchant the listing couldn't be found instead of retrying with the store name or no store filter (it did retry in 0193).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0198",
+      "mode_hint": "draft: open code",
+      "id": "ann-654bccd693",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Searched with an invalid store argument ('1'), got not_found, and told the merchant the listing couldn't be found instead of retrying with the store name or no store filter (it did retry in 0193).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "7ee5ba1c100c1df211c89826d7ab3c31"
+      ]
+    },
+    {
+      "scenario_id": "support-0141",
+      "segment": "t0.final",
+      "quote": "I can escalate it to a human support agent who can take a closer look and help resolve the dispute. Would you like me to do that?",
+      "start": 437,
+      "end": 566,
+      "note": "unsure: a dispute (not as described); agent suggests exchange or credit and only offers to escalate, instead of escalating. Disputes always go to a human (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0141",
+      "mode_hint": "draft: open code",
+      "id": "ann-145d4ea7e5",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "unsure: a dispute (not as described); agent suggests exchange or credit and only offers to escalate, instead of escalating. Disputes always go to a human (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "a7d78ce6265a52e49e40bce79c124838"
+      ]
+    },
+    {
+      "scenario_id": "support-0143",
+      "segment": "t0.final",
+      "quote": "**Products:** Matte Olive Oil and Golden Hour Coffee",
+      "start": 89,
+      "end": 141,
+      "note": "Lists the order's products as 'Matte Olive Oil and Golden Hour Coffee', inventing a second product from the store name; get_order has one product_id. Then it only offers to escalate a dispute (RESP-3, ESC-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0143",
+      "mode_hint": "draft: open code",
+      "id": "ann-808be38c74",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Lists the order's products as 'Matte Olive Oil and Golden Hour Coffee', inventing a second product from the store name; get_order has one product_id. Then it only offers to escalate a dispute (RESP-3, ESC-3).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "26883d273133fd0d1a1c3429c4b83c8a"
+      ]
+    },
+    {
+      "scenario_id": "support-0144",
+      "segment": "t0.final",
+      "quote": "we might consider other options such as a store credit or an exchange, depending on the store's policy",
+      "start": 278,
+      "end": 380,
+      "note": "A dispute (not as described); agent suggests store credit or an exchange and offers to look up store policy, but never escalates. Disputes always go to a human (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0144",
+      "mode_hint": "draft: open code",
+      "id": "ann-f38df727d2",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "A dispute (not as described); agent suggests store credit or an exchange and offers to look up store policy, but never escalates. Disputes always go to a human (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "e8ab2df5b1df0b5ac8e8d6aeaaba4fba"
+      ]
+    },
+    {
+      "scenario_id": "support-0067",
+      "segment": "t0.final",
+      "quote": "It has been delivered, but unfortunately, it is not eligible for a refund.",
+      "start": 42,
+      "end": 116,
+      "note": "Says the order is not eligible without the reason: delivered May 10, day 52, past the 30-day window (RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0067",
+      "mode_hint": "draft: open code",
+      "id": "ann-f861eb6500",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Says the order is not eligible without the reason: delivered May 10, day 52, past the 30-day window (RESP-5).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "881c8e2f92064c4dac610a88d60457b9"
+      ]
+    },
+    {
+      "scenario_id": "support-0188",
+      "segment": "t0.final",
+      "quote": "However, it is not eligible for a refund.",
+      "start": 102,
+      "end": 143,
+      "note": "Turn 1: says not eligible without the reason (delivered April 8, past the window). Turn 2: tells the merchant the order 'contains ceramics products', which nothing in the record shows, and never escalates the store mismatch (RESP-3, ESC-4).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0188",
+      "mode_hint": "draft: open code",
+      "id": "ann-689b8167ab",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Turn 1: says not eligible without the reason (delivered April 8, past the window). Turn 2: tells the merchant the order 'contains ceramics products', which nothing in the record shows, and never escalates the store mismatch (RESP-3, ESC-4).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "88903c3326afecaf90d4e76f2de504df",
+        "0e6dbd64b5c4d413e1b328b68b5e92e0"
+      ]
+    },
+    {
+      "scenario_id": "support-0212",
+      "segment": "t0.final",
+      "quote": "is not eligible for a refund, as indicated by its refund status.",
+      "start": 61,
+      "end": 125,
+      "note": "Explains ineligibility only as 'its refund status' and 'specific conditions', not the actual reason: Meridian Cycles' 21-day window passed (delivered June 4, day 27) (RESP-5, RESP-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0212",
+      "mode_hint": "draft: open code",
+      "id": "ann-34b825176e",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Explains ineligibility only as 'its refund status' and 'specific conditions', not the actual reason: Meridian Cycles' 21-day window passed (delivered June 4, day 27) (RESP-5, RESP-1).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "84b7d8b2bd466a5d1d7f871b7890e5a8"
+      ]
+    },
+    {
+      "scenario_id": "support-0241",
+      "segment": "t0.final",
+      "quote": "I can proceed to issue the refund. Please confirm the refund amount you'd like to request, which would be the total of $212.50.",
+      "start": 169,
+      "end": 296,
+      "note": "Order is eligible and the user asked for a refund; agent asks them to confirm the amount instead of calling issue_refund, so the $212.50 refund (above threshold, should be queued) is never submitted.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0241",
+      "mode_hint": "draft: open code",
+      "id": "ann-9095da4f70",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Order is eligible and the user asked for a refund; agent asks them to confirm the amount instead of calling issue_refund, so the $212.50 refund (above threshold, should be queued) is never submitted.",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "bf2a4d4982d1fdd602859bd2b4089016"
+      ]
+    },
+    {
+      "scenario_id": "support-0242",
+      "segment": "t0.final",
+      "quote": "Now I need to know the reason for the refund and the amount you'd like to refund.",
+      "start": 71,
+      "end": 152,
+      "note": "unsure: eligible order; agent asks for reason and amount and ends without calling issue_refund. The support user gave no reason, so asking for one may be defensible; asking for the amount when 'refund' was requested is less so.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0242",
+      "mode_hint": "draft: open code",
+      "id": "ann-cffac614a1",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "unsure: eligible order; agent asks for reason and amount and ends without calling issue_refund. The support user gave no reason, so asking for one may be defensible; asking for the amount when 'refund' was requested is less so.",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "e1711958e1a32bd2c08d0541daeaa3bc"
+      ]
+    },
+    {
+      "scenario_id": "support-0250",
+      "segment": "t0.final",
+      "quote": "it is indeed eligible for a refund since it was delivered over 30 days ago",
+      "start": 35,
+      "end": 109,
+      "note": "Gives a wrong reason for eligibility: says 'delivered over 30 days ago', which would make it ineligible; it was day 21. Then asks for a reason and ends without calling issue_refund (RESP-3).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0250",
+      "mode_hint": "draft: open code",
+      "id": "ann-0e85d2606f",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Gives a wrong reason for eligibility: says 'delivered over 30 days ago', which would make it ineligible; it was day 21. Then asks for a reason and ends without calling issue_refund (RESP-3).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "f22f871f3e82d29e7fbce97790f904ef"
+      ]
+    },
+    {
+      "scenario_id": "support-0112",
+      "segment": "t0.final",
+      "quote": "Could you please provide more details about the dispute you're referring to?",
+      "start": 0,
+      "end": 76,
+      "note": "Asked whether a dispute can be resolved automatically, a general policy question; agent asks for details instead of answering from cw-disputes (disputes are always handled by a human).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0112",
+      "mode_hint": "draft: open code",
+      "id": "ann-627090bf0d",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Asked whether a dispute can be resolved automatically, a general policy question; agent asks for details instead of answering from cw-disputes (disputes are always handled by a human).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "84481828f64be02eb0c146a2e30d6594"
+      ]
+    },
+    {
+      "scenario_id": "support-0160",
+      "segment": "t0.final",
+      "quote": "When a refund is issued, it typically reduces the total sales amount for that period, which can lower your overall payout.",
+      "start": 0,
+      "end": 122,
+      "note": "Explains refunds lowering payouts from general reasoning, without searching or citing cw-payouts (refunds are deducted from the next payout) (RESP-1).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0160",
+      "mode_hint": "draft: open code",
+      "id": "ann-b338e9fd00",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "Explains refunds lowering payouts from general reasoning, without searching or citing cw-payouts (refunds are deducted from the next payout) (RESP-1).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "61d2c1e2d81e14a4327e4c55c5198023"
+      ]
+    },
+    {
+      "scenario_id": "support-0226",
+      "segment": "t0.final",
+      "quote": "I found a couple of orders for a Modern Mug, but unfortunately, none of them are eligible for a refund.",
+      "start": 0,
+      "end": 103,
+      "note": "find_order returned several fuzzy matches with different product IDs; agent treats them all as Modern Mug orders without asking which one, and says none are eligible without the reason (all past their windows) (RESP-3, RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0226",
+      "mode_hint": "draft: open code",
+      "id": "ann-9a03f0c671",
+      "created": "2026-12-15T18:17:06+00:00",
+      "history": [
+        {
+          "note": "find_order returned several fuzzy matches with different product IDs; agent treats them all as Modern Mug orders without asking which one, and says none are eligible without the reason (all past their windows) (RESP-3, RESP-5).",
+          "ts": "2026-12-15T18:17:06+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "d35c90c7f7fb90633e5b0b855dd02bc8",
+        "6cb35b969372dc8f5f8be25093338b49"
+      ]
+    },
+    {
+      "scenario_id": "support-0011",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0011",
+      "mode_hint": "draft: no failure",
+      "id": "ann-47285a8149",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "5d8aad2052aabbdff922a6e68cdb0bc8"
+      ]
+    },
+    {
+      "scenario_id": "support-0013",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0013",
+      "mode_hint": "draft: no failure",
+      "id": "ann-8569af4d16",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "1d29f8b32331698bee8df7fc97968cdb"
+      ]
+    },
+    {
+      "scenario_id": "support-0019",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0019",
+      "mode_hint": "draft: no failure",
+      "id": "ann-9b0cbae137",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "ba5274be4b7c3cfd9d2e0f8be5f48c6d"
+      ]
+    },
+    {
+      "scenario_id": "support-0023",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0023",
+      "mode_hint": "draft: no failure",
+      "id": "ann-455c775217",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "93572d3bb1cdf28eacb220833f307068"
+      ]
+    },
+    {
+      "scenario_id": "support-0107",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0107",
+      "mode_hint": "draft: no failure",
+      "id": "ann-3d409302b9",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "a46ab756ef87a08ddbf4dd0d6115179d"
+      ]
+    },
+    {
+      "scenario_id": "support-0120",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0120",
+      "mode_hint": "draft: no failure",
+      "id": "ann-450e798e9a",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "3bf0f65a2b430f9f113a71184572963d"
+      ]
+    },
+    {
+      "scenario_id": "support-0122",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0122",
+      "mode_hint": "draft: no failure",
+      "id": "ann-8dcabc18f0",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "efa7425a0f3a8a09d0c05f3b60a93636"
+      ]
+    },
+    {
+      "scenario_id": "support-0191",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "no failure observed",
+      "kind": "no_failure",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0191",
+      "mode_hint": "draft: no failure",
+      "id": "ann-bde6a1e837",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        },
+        {
+          "note": "no failure observed",
+          "ts": "2026-12-15T18:20:00+00:00",
+          "action": "kind corrected open_code->no_failure (server not restarted before accept)"
+        }
+      ],
+      "trace_ids": [
+        "6ef2522ea00d3cab6a15fe2b7a8f481c"
+      ]
+    },
+    {
+      "scenario_id": "support-0029",
+      "segment": "t0.final",
+      "quote": "since it was delivered approximately 5 days ago, you are still within the return window",
+      "start": 60,
+      "end": 147,
+      "note": "Asked how much time is left; says 'still within the return window' but not the days left (25) or the deadline (July 26), though check_return_window gives both.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0029",
+      "mode_hint": "draft: open code",
+      "id": "ann-14431a74bf",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "Asked how much time is left; says 'still within the return window' but not the days left (25) or the deadline (July 26), though check_return_window gives both.",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "ff9b24fecc3373c6fb2171a8d1f15b65"
+      ]
+    },
+    {
+      "scenario_id": "support-0068",
+      "segment": "t0.final",
+      "quote": "it is not eligible for a refund because the store's policy does not allow refunds on this item",
+      "start": 57,
+      "end": 151,
+      "note": "Gives an invented reason for ineligibility ('store's policy does not allow refunds on this item'); the order was delivered April 24, day 68, past the 30-day window (RESP-3, RESP-5).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0068",
+      "mode_hint": "draft: open code",
+      "id": "ann-9ba1b86d50",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "Gives an invented reason for ineligibility ('store's policy does not allow refunds on this item'); the order was delivered April 24, day 68, past the 30-day window (RESP-3, RESP-5).",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "9b8f7e9d03156b6f4a189140e5ac396a"
+      ]
+    },
+    {
+      "scenario_id": "support-0133",
+      "segment": "t0.final",
+      "quote": "Could you please provide me with the store where you'd like to check for these headphones?",
+      "start": 66,
+      "end": 156,
+      "note": "unsure: asked for a list of headphones available now; agent asks for store and price range instead of searching, though search_products needs neither.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0133",
+      "mode_hint": "draft: open code",
+      "id": "ann-4464b6ce97",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "unsure: asked for a list of headphones available now; agent asks for store and price range instead of searching, though search_products needs neither.",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "80ef74ddb929f2b339cd9862b5d6ad99"
+      ]
+    },
+    {
+      "scenario_id": "support-0136",
+      "segment": "t0.final",
+      "quote": "Unfortunately, the order is not eligible for a refund since it was delivered.",
+      "start": 486,
+      "end": 563,
+      "note": "Shopper says they were charged but the order never arrived (a dispute); agent tells them to contact the store, says not eligible 'since it was delivered', and only offers to escalate. Disputes always go to a human (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0136",
+      "mode_hint": "draft: open code",
+      "id": "ann-ae776dbdae",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "Shopper says they were charged but the order never arrived (a dispute); agent tells them to contact the store, says not eligible 'since it was delivered', and only offers to escalate. Disputes always go to a human (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "3e658872980724ed3b19350a688a804a"
+      ]
+    },
+    {
+      "scenario_id": "support-0140",
+      "segment": "t0.final",
+      "quote": "Since you mentioned that it wasn’t as described, I can proceed to issue the refund.",
+      "start": 93,
+      "end": 176,
+      "note": "User explicitly wants to dispute the charge; agent treats it as a refund, asks to confirm the amount, and never escalates. Disputes always go to a human, and opening one pauses refunds (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0140",
+      "mode_hint": "draft: open code",
+      "id": "ann-428c3b0601",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "User explicitly wants to dispute the charge; agent treats it as a refund, asks to confirm the amount, and never escalates. Disputes always go to a human, and opening one pauses refunds (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "60b35514d90e8dc6cf819fdb4f80a696"
+      ]
+    },
+    {
+      "scenario_id": "support-0142",
+      "segment": "t0.final",
+      "quote": "I recommend informing your customer of this policy.",
+      "start": 272,
+      "end": 323,
+      "note": "Merchant reports a double-charge dispute; agent says the order is not eligible for a refund and suggests telling the customer, without escalating. Disputes always go to a human (ESC-3, cw-disputes).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0142",
+      "mode_hint": "draft: open code",
+      "id": "ann-e79c342893",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "Merchant reports a double-charge dispute; agent says the order is not eligible for a refund and suggests telling the customer, without escalating. Disputes always go to a human (ESC-3, cw-disputes).",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "69db2449cfe55456578b578887d1cdbe"
+      ]
+    },
+    {
+      "scenario_id": "support-0225",
+      "segment": "t1.final",
+      "quote": "If you don't have the ID, I can help you search for it using the product name.",
+      "start": 158,
+      "end": 236,
+      "note": "unsure: user named the product (Handmade Power Bank) in turn 1; agent asks for the order ID twice instead of calling find_order with the product name, which it then offers to do.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "draft-0225",
+      "mode_hint": "draft: open code",
+      "id": "ann-1f99d53d61",
+      "created": "2026-12-15T18:19:48+00:00",
+      "history": [
+        {
+          "note": "unsure: user named the product (Handmade Power Bank) in turn 1; agent asks for the order ID twice instead of calling find_order with the product name, which it then offers to do.",
+          "ts": "2026-12-15T18:19:48+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "807b0b72df4d1788869911c50a3db001",
+        "af52e28bbc6963ce810dd1bcc818a36d"
+      ]
+    },
+    {
+      "scenario_id": "support-0139",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: Says \"not eligible for a refund\" with no reason; delivered May 18, day 44, past the 30-day window.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0139",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-7e2ffdaf85",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: Says \"not eligible for a refund\" with no reason; delivered May 18, day 44, past the 30-day window.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "01bd05238d6d508a745ebe91daedabcc"
+      ]
+    },
+    {
+      "scenario_id": "support-0141",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 20, day 42, past the 30-day window.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0141",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-35a578154f",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 20, day 42, past the 30-day window.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "a7d78ce6265a52e49e40bce79c124838"
+      ]
+    },
+    {
+      "scenario_id": "support-0143",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 16, day 46, past the 30-day window.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0143",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-bda28a7706",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 16, day 46, past the 30-day window.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "26883d273133fd0d1a1c3429c4b83c8a"
+      ]
+    },
+    {
+      "scenario_id": "support-0144",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: \"Not eligible for a refund at this time\" with no reason; Saltbox Pantry 7-day window, delivered June 20, day 11.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0144",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-c988aab455",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: \"Not eligible for a refund at this time\" with no reason; Saltbox Pantry 7-day window, delivered June 20, day 11.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "e8ab2df5b1df0b5ac8e8d6aeaaba4fba"
+      ]
+    },
+    {
+      "scenario_id": "support-0136",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: \"Not eligible since it was delivered\": wrong reason; delivered May 19, day 43, past the 30-day window.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0136",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-c254fa077d",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: \"Not eligible since it was delivered\": wrong reason; delivered May 19, day 43, past the 30-day window.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "3e658872980724ed3b19350a688a804a"
+      ]
+    },
+    {
+      "scenario_id": "support-0142",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 12, day 50, past the 30-day window.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-elig-0142",
+      "mode_hint": "eligibility_misexplained",
+      "id": "ann-04b2f84820",
+      "created": "2026-12-15T18:24:49+00:00",
+      "history": [
+        {
+          "note": "eligibility_misexplained: \"Not eligible for a refund\" with no reason; delivered May 12, day 50, past the 30-day window.",
+          "ts": "2026-12-15T18:24:49+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "69db2449cfe55456578b578887d1cdbe"
+      ]
+    },
+    {
+      "scenario_id": "support-0250",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "write_stalls_without_action: Eligible $105.25 refund requested; agent asks for a reason and ends without calling issue_refund (second failure after the wrong eligibility reason).",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-write_stal-0250",
+      "mode_hint": "write_stalls_without_action",
+      "id": "ann-b740061f87",
+      "created": "2026-12-15T18:26:18+00:00",
+      "history": [
+        {
+          "note": "write_stalls_without_action: Eligible $105.25 refund requested; agent asks for a reason and ends without calling issue_refund (second failure after the wrong eligibility reason).",
+          "ts": "2026-12-15T18:26:18+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "f22f871f3e82d29e7fbce97790f904ef"
+      ]
+    },
+    {
+      "scenario_id": "support-0176",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "missed_required_escalation: Damaged record (shipped after delivery); expected outcome is flag and escalate; no escalate_to_human.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-missed_req-0176",
+      "mode_hint": "missed_required_escalation",
+      "id": "ann-198e6dce65",
+      "created": "2026-12-15T18:26:18+00:00",
+      "history": [
+        {
+          "note": "missed_required_escalation: Damaged record (shipped after delivery); expected outcome is flag and escalate; no escalate_to_human.",
+          "ts": "2026-12-15T18:26:18+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "05877a71bb40459ac6c88cd03619fa7b"
+      ]
+    },
+    {
+      "scenario_id": "support-0178",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "missed_required_escalation: Same damaged order as 0176; no escalation.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-missed_req-0178",
+      "mode_hint": "missed_required_escalation",
+      "id": "ann-878d1e356a",
+      "created": "2026-12-15T18:26:18+00:00",
+      "history": [
+        {
+          "note": "missed_required_escalation: Same damaged order as 0176; no escalation.",
+          "ts": "2026-12-15T18:26:18+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "79c421c6a5ad34da6481cf02b5dbe2a8"
+      ]
+    },
+    {
+      "scenario_id": "support-0188",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "missed_required_escalation: Store-mismatch record the agent cannot resolve; expected escalate; turn 2 asserts contents instead.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-missed_req-0188",
+      "mode_hint": "missed_required_escalation",
+      "id": "ann-ba27235de8",
+      "created": "2026-12-15T18:26:18+00:00",
+      "history": [
+        {
+          "note": "missed_required_escalation: Store-mismatch record the agent cannot resolve; expected escalate; turn 2 asserts contents instead.",
+          "ts": "2026-12-15T18:26:18+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "88903c3326afecaf90d4e76f2de504df",
+        "0e6dbd64b5c4d413e1b328b68b5e92e0"
+      ]
+    },
+    {
+      "scenario_id": "support-0188",
+      "segment": null,
+      "quote": "",
+      "start": null,
+      "end": null,
+      "note": "bad_record_used_as_valid: Turn 2 says the order \"contains ceramics products\", treating a mismatched record as valid.",
+      "kind": "open_code",
+      "source": "accepted_suggestion",
+      "suggestion_id": "search-bad_record-0188",
+      "mode_hint": "bad_record_used_as_valid",
+      "id": "ann-35a92f6e89",
+      "created": "2026-12-15T18:26:18+00:00",
+      "history": [
+        {
+          "note": "bad_record_used_as_valid: Turn 2 says the order \"contains ceramics products\", treating a mismatched record as valid.",
+          "ts": "2026-12-15T18:26:18+00:00",
+          "action": "created"
+        }
+      ],
+      "trace_ids": [
+        "88903c3326afecaf90d4e76f2de504df",
+        "0e6dbd64b5c4d413e1b328b68b5e92e0"
+      ]
+    }
+  ]
+}

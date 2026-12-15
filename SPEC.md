@@ -95,7 +95,11 @@ Successful results contain `ok: true` and the result fields. Expected failures c
 The following cases always go to a human:
 
 - **ESC-1.** Refunds above the threshold; the tool queues the refund, and the agent explains the result.
-- **ESC-2.** Account changes of any kind.
+- **ESC-2.** Account changes of any kind are made by the user in account settings, never in chat
+  (`cw-account-security`). The agent directs the user to account settings first and escalates to a
+  human only when the user reports they cannot complete the change there. (Revised in HW4: the
+  original "always escalate" rule conflicted with `cw-account-security`; motivating annotation:
+  support-0151.)
 - **ESC-3.** Disputes and requests the agent cannot resolve from the help center and the
   order record.
 - **ESC-4.** Any case where the agent is unsure whether policy allows an action.

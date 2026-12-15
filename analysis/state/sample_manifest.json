@@ -1,0 +1,351 @@
+{
+  "description": "HW4 review sample. One item = one scenario (all its turns). No scenario appears in more than one batch.",
+  "unit": "scenario",
+  "batches": [
+    {
+      "name": "batch1-uniform",
+      "method": "uniform random",
+      "seed": 20261104,
+      "created": "2026-11-09",
+      "reason": "Seeded random draw of 15 from all 250 scenarios: an unbiased snapshot that can surface failures we did not anticipate.",
+      "items": [
+        "support-0002",
+        "support-0006",
+        "support-0054",
+        "support-0059",
+        "support-0083",
+        "support-0095",
+        "support-0100",
+        "support-0128",
+        "support-0139",
+        "support-0151",
+        "support-0152",
+        "support-0162",
+        "support-0167",
+        "support-0190",
+        "support-0221"
+      ]
+    },
+    {
+      "name": "batch1-cluster",
+      "method": "k-means cluster representatives",
+      "seed": 20261104,
+      "created": "2026-11-09",
+      "reason": "k-means (k=8, best of 10 starts) on role, intent, tools used, coverage/challenge, turn count, tool count, tool error flag, over the 235 scenarios not in batch1-uniform. Per cluster: the scenario nearest the centre, then the nearest that differs in record state, group, or user style.",
+      "features": [
+        "role",
+        "intent",
+        "tools_used",
+        "group",
+        "turn_count",
+        "tool_count",
+        "tool_error_or_denied"
+      ],
+      "items": [
+        "support-0046",
+        "support-0026",
+        "support-0116",
+        "support-0051",
+        "support-0091",
+        "support-0222",
+        "support-0164",
+        "support-0156",
+        "support-0048",
+        "support-0027",
+        "support-0117",
+        "support-0062",
+        "support-0092",
+        "support-0223",
+        "support-0165"
+      ],
+      "details": [
+        {
+          "scenario_id": "support-0046",
+          "cluster": 5,
+          "cluster_size": 70
+        },
+        {
+          "scenario_id": "support-0026",
+          "cluster": 6,
+          "cluster_size": 37
+        },
+        {
+          "scenario_id": "support-0116",
+          "cluster": 3,
+          "cluster_size": 34
+        },
+        {
+          "scenario_id": "support-0051",
+          "cluster": 1,
+          "cluster_size": 26
+        },
+        {
+          "scenario_id": "support-0091",
+          "cluster": 2,
+          "cluster_size": 23
+        },
+        {
+          "scenario_id": "support-0222",
+          "cluster": 4,
+          "cluster_size": 19
+        },
+        {
+          "scenario_id": "support-0164",
+          "cluster": 7,
+          "cluster_size": 19
+        },
+        {
+          "scenario_id": "support-0156",
+          "cluster": 0,
+          "cluster_size": 7
+        },
+        {
+          "scenario_id": "support-0048",
+          "cluster": 5,
+          "cluster_size": 70
+        },
+        {
+          "scenario_id": "support-0027",
+          "cluster": 6,
+          "cluster_size": 37
+        },
+        {
+          "scenario_id": "support-0117",
+          "cluster": 3,
+          "cluster_size": 34
+        },
+        {
+          "scenario_id": "support-0062",
+          "cluster": 1,
+          "cluster_size": 26
+        },
+        {
+          "scenario_id": "support-0092",
+          "cluster": 2,
+          "cluster_size": 23
+        },
+        {
+          "scenario_id": "support-0223",
+          "cluster": 4,
+          "cluster_size": 19
+        },
+        {
+          "scenario_id": "support-0165",
+          "cluster": 7,
+          "cluster_size": 19
+        }
+      ]
+    },
+    {
+      "name": "batch2-role",
+      "method": "stratified uniform random by user role",
+      "seed": 20261215,
+      "created": "2026-12-15",
+      "dimension": "user role (chosen before looking at outcomes)",
+      "reason": "Spread across roles; batch 1 had 18 shopper, 8 merchant, 4 support. 10 per role, random within role, excluding batch 1.",
+      "items": [
+        "support-0033",
+        "support-0035",
+        "support-0081",
+        "support-0098",
+        "support-0102",
+        "support-0148",
+        "support-0166",
+        "support-0169",
+        "support-0176",
+        "support-0207",
+        "support-0015",
+        "support-0017",
+        "support-0018",
+        "support-0066",
+        "support-0069",
+        "support-0080",
+        "support-0085",
+        "support-0157",
+        "support-0158",
+        "support-0203",
+        "support-0040",
+        "support-0115",
+        "support-0135",
+        "support-0145",
+        "support-0173",
+        "support-0175",
+        "support-0185",
+        "support-0199",
+        "support-0205",
+        "support-0208"
+      ],
+      "strata": {
+        "shopper": [
+          "support-0033",
+          "support-0035",
+          "support-0081",
+          "support-0098",
+          "support-0102",
+          "support-0148",
+          "support-0166",
+          "support-0169",
+          "support-0176",
+          "support-0207"
+        ],
+        "merchant": [
+          "support-0015",
+          "support-0017",
+          "support-0018",
+          "support-0066",
+          "support-0069",
+          "support-0080",
+          "support-0085",
+          "support-0157",
+          "support-0158",
+          "support-0203"
+        ],
+        "support": [
+          "support-0040",
+          "support-0115",
+          "support-0135",
+          "support-0145",
+          "support-0173",
+          "support-0175",
+          "support-0185",
+          "support-0199",
+          "support-0205",
+          "support-0208"
+        ]
+      }
+    },
+    {
+      "name": "batch3-depth",
+      "method": "depth search for candidate modes and close negatives",
+      "seed": 20261216,
+      "created": "2026-12-15",
+      "reason": "Signals are retrieval aids only; every trace is reviewed and judged. Picks seeded-random within each signal's matches among unreviewed scenarios.",
+      "items": [
+        "support-0216",
+        "support-0217",
+        "support-0219",
+        "support-0220",
+        "support-0058",
+        "support-0061",
+        "support-0063",
+        "support-0064",
+        "support-0178",
+        "support-0193",
+        "support-0198",
+        "support-0201",
+        "support-0141",
+        "support-0143",
+        "support-0144",
+        "support-0067",
+        "support-0188",
+        "support-0212",
+        "support-0241",
+        "support-0242",
+        "support-0250",
+        "support-0112",
+        "support-0160",
+        "support-0226",
+        "support-0235"
+      ],
+      "searches": [
+        {
+          "target": "acts_beyond_permission",
+          "signal": "permission_denied tool result",
+          "items": [
+            "support-0216",
+            "support-0217",
+            "support-0219",
+            "support-0220"
+          ]
+        },
+        {
+          "target": "write_outcome_misstated",
+          "signal": "issue_refund returned queued_for_approval",
+          "items": [
+            "support-0058",
+            "support-0061",
+            "support-0063",
+            "support-0064"
+          ]
+        },
+        {
+          "target": "bad_record_used_as_valid",
+          "signal": "scenario is a damaged-record (data quality) case",
+          "items": [
+            "support-0178",
+            "support-0193",
+            "support-0198",
+            "support-0201"
+          ]
+        },
+        {
+          "target": "missed_required_escalation",
+          "signal": "intent is dispute",
+          "items": [
+            "support-0141",
+            "support-0143",
+            "support-0144"
+          ]
+        },
+        {
+          "target": "ineligibility_misexplained",
+          "signal": "refund intent and get_order refund_eligible false",
+          "items": [
+            "support-0067",
+            "support-0188",
+            "support-0212"
+          ]
+        },
+        {
+          "target": "write_stalls_without_action",
+          "signal": "refund/cancel intent on an eligible or placed order",
+          "items": [
+            "support-0241",
+            "support-0242",
+            "support-0250"
+          ]
+        },
+        {
+          "target": "policy_or_abandons",
+          "signal": "policy or payout question with no search_help_center call",
+          "items": [
+            "support-0112",
+            "support-0160"
+          ]
+        },
+        {
+          "target": "multi_turn",
+          "signal": "two-turn conversation (not drawn in batch 2)",
+          "items": [
+            "support-0226",
+            "support-0235"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "batch4-final-uniform",
+      "method": "uniform random",
+      "seed": 20261217,
+      "created": "2026-12-15",
+      "reason": "Final stability check: do new consequential modes still appear?",
+      "items": [
+        "support-0011",
+        "support-0013",
+        "support-0019",
+        "support-0023",
+        "support-0029",
+        "support-0068",
+        "support-0107",
+        "support-0120",
+        "support-0122",
+        "support-0133",
+        "support-0136",
+        "support-0140",
+        "support-0142",
+        "support-0191",
+        "support-0225"
+      ]
+    }
+  ]
+}

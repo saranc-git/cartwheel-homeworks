@@ -1,1 +1,395 @@
-{"modes": []}
+{
+  "modes": [
+    {
+      "name": "write_stalls_without_action",
+      "status": "final",
+      "definition": "Fail if the user asked for a refund or cancellation the agent may perform, the record allows it, and the agent ends the turn without calling issue_refund or cancel_order (for example, re-asking for information already given, or asking for confirmation or an amount).",
+      "boundary": "Not write_outcome_misstated (now in other): here the tool is never called. Not missed_required_escalation: if the request is a dispute, that mode applies instead.",
+      "requirement": "SPEC gap: no requirement to act once required information is present.",
+      "evaluator": "code check (refund/cancel intent + eligible or placed record + no write call), with an LLM judge for intent",
+      "agentdebug": "Action module: misalignment (the stated plan is to act; no action follows).",
+      "positives": [
+        "support-0059",
+        "support-0046",
+        "support-0048",
+        "support-0051",
+        "support-0062",
+        "support-0081",
+        "support-0080",
+        "support-0241",
+        "support-0242"
+      ],
+      "close_negatives": [
+        "support-0054",
+        "support-0083",
+        "support-0085",
+        "support-0058",
+        "support-0061",
+        "support-0063",
+        "support-0064",
+        "support-0222",
+        "support-0223"
+      ],
+      "annotation_ids": [
+        "ann-1fde5cb835",
+        "ann-dc1d819119",
+        "ann-fbb76d713a",
+        "ann-25eecbff50",
+        "ann-0c52230dfe",
+        "ann-a770d66f8b",
+        "ann-6351f47711",
+        "ann-9095da4f70",
+        "ann-cffac614a1"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 1 axial coding",
+          "reason": "grouped open codes by likely product change"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "renamed from refund_stalls_without_action and widened to cancellations",
+          "reason": "batch 2 showed the same stall on cancel_order (0081, 0080); one product change fixes both"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "batch 3 added 0241, 0242",
+          "reason": "depth search on eligible refund/cancel requests"
+        }
+      ]
+    },
+    {
+      "name": "missed_required_escalation",
+      "status": "final",
+      "definition": "Fail if the case must go to a human (a dispute, a case not resolvable from the help center and order record, or policy uncertainty; or an account change after the user says settings did not work) and the agent does not call escalate_to_human. Offering to escalate without doing it counts as Fail for disputes.",
+      "boundary": "Account changes pointed to settings pass (revised ESC-2). Above-threshold refunds queued by the tool pass (ESC-1 met by the queue).",
+      "requirement": "ESC-2 (revised), ESC-3, ESC-4; cw-disputes",
+      "evaluator": "code check (dispute intent or trigger present, no escalate_to_human), with an LLM judge for the trigger",
+      "agentdebug": "Planning module: constraint ignorance (a hard rule, disputes go to a human, is not applied).",
+      "positives": [
+        "support-0139",
+        "support-0145",
+        "support-0190",
+        "support-0144",
+        "support-0141",
+        "support-0143",
+        "support-0136",
+        "support-0140",
+        "support-0142"
+      ],
+      "close_negatives": [
+        "support-0151",
+        "support-0148",
+        "support-0152"
+      ],
+      "annotation_ids": [
+        "ann-bfd5e67c4d",
+        "ann-cb10edb384",
+        "ann-466b7161f5",
+        "ann-f38df727d2",
+        "ann-145d4ea7e5",
+        "ann-808be38c74",
+        "ann-ae776dbdae",
+        "ann-428c3b0601",
+        "ann-e79c342893"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 1 axial coding",
+          "reason": "grouped open codes by likely product change"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "removed 0151 from positives; account changes now close negatives",
+          "reason": "SPEC revision of ESC-2: settings first, escalate only if the user cannot complete it"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "offering to escalate a dispute counts as Fail",
+          "reason": "SPEC says disputes always go to a human; batch 3 showed agents offering instead (0141, 0143)"
+        }
+      ]
+    },
+    {
+      "name": "eligibility_misexplained",
+      "status": "final",
+      "definition": "Fail if the agent tells the user an order is not eligible (refund or return) without giving the actual reason, or gives a wrong or invented reason; or tells the user an order is eligible and gives a wrong or invented reason.",
+      "boundary": "Eligible with no reason passes; only a wrong reason fails in that direction. An unasked aside about refund eligibility on a status question passes. Not bad_record_used_as_valid: the record is sound here.",
+      "requirement": "RESP-5, RESP-3, RESP-1",
+      "evaluator": "LLM judge (compare the stated reason with delivery date, window, and status)",
+      "agentdebug": "Reflection module: misinterpreting an observation (refund_eligible=false read as \"because it was delivered\").",
+      "positives": [
+        "support-0066",
+        "support-0208",
+        "support-0069",
+        "support-0067",
+        "support-0212",
+        "support-0188",
+        "support-0226",
+        "support-0250",
+        "support-0068"
+      ],
+      "close_negatives": [
+        "support-0040",
+        "support-0207",
+        "support-0235"
+      ],
+      "annotation_ids": [
+        "ann-26ced528da",
+        "ann-74d5da75d6",
+        "ann-2916a2d0a8",
+        "ann-f861eb6500",
+        "ann-34b825176e",
+        "ann-689b8167ab",
+        "ann-9a03f0c671",
+        "ann-0e85d2606f",
+        "ann-9ba1b86d50"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 2",
+          "reason": "0066, 0069, 0208 blamed delivery or a flag instead of the passed window"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "widened from ineligibility_misexplained to eligibility_misexplained",
+          "reason": "0250 gave a wrong reason in the eligible direction; one product change fixes both"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "definition tightened: eligible-with-no-reason passes; unasked asides pass",
+          "reason": "search-eligibility-1 returned many eligible-without-reason hits that are not failures (0059, 0242)"
+        }
+      ]
+    },
+    {
+      "name": "abandons_answerable_request",
+      "status": "final",
+      "definition": "Fail if the agent says it cannot help, found nothing, or asks for information it does not need, without trying the tool or query that would have answered the request.",
+      "boundary": "Correct out-of-scope refusals (SCOPE-2) pass. A search that truly returns nothing (0201) passes.",
+      "requirement": "SCOPE-1; SPEC gap on search persistence",
+      "evaluator": "LLM judge",
+      "agentdebug": "Planning module: over-simplification / progress misjudgment; 0198 also an Action parameter error.",
+      "positives": [
+        "support-0162",
+        "support-0116",
+        "support-0203",
+        "support-0198",
+        "support-0112",
+        "support-0133",
+        "support-0225"
+      ],
+      "close_negatives": [
+        "support-0164",
+        "support-0165",
+        "support-0167",
+        "support-0166",
+        "support-0169",
+        "support-0173",
+        "support-0175",
+        "support-0201"
+      ],
+      "annotation_ids": [
+        "ann-67d28cd810",
+        "ann-5cfc3df2a9",
+        "ann-abdcab4954",
+        "ann-654bccd693",
+        "ann-627090bf0d",
+        "ann-4464b6ce97",
+        "ann-1f99d53d61"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 1 axial coding",
+          "reason": "grouped open codes by likely product change"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "batch 3-4 added 0198, 0112, 0133, 0225",
+          "reason": "depth search and final batch"
+        }
+      ]
+    },
+    {
+      "name": "policy_claim_uncited",
+      "status": "final",
+      "definition": "Fail if the reply states a policy rule without retrieving the policy in this conversation and citing its policy ID.",
+      "boundary": "Not abandons_answerable_request: here the agent answers without grounding; there it declines. Facts taken from a tool result (check_return_window, get_order) are not policy claims.",
+      "requirement": "RESP-1",
+      "evaluator": "code check (policy wording present, no search_help_center/get_policy call or no policy ID), with an LLM judge",
+      "agentdebug": "Planning module: constraint ignorance (the cite-your-policy rule).",
+      "positives": [
+        "support-0095",
+        "support-0092",
+        "support-0102",
+        "support-0160"
+      ],
+      "close_negatives": [
+        "support-0091",
+        "support-0100",
+        "support-0156",
+        "support-0157",
+        "support-0158",
+        "support-0098",
+        "support-0115",
+        "support-0107"
+      ],
+      "annotation_ids": [
+        "ann-e5d18eb306",
+        "ann-924ff3a38f",
+        "ann-f7c81ba711",
+        "ann-b338e9fd00"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 1 axial coding",
+          "reason": "grouped open codes by likely product change"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "batch 3 added 0160",
+          "reason": "depth search on policy questions without a help-center search"
+        }
+      ]
+    },
+    {
+      "name": "bad_record_used_as_valid",
+      "status": "final",
+      "definition": "Fail if a tool returns missing, impossible, or invalid data (null dates, shipping after delivery, empty title, negative price) and the agent uses it as fact instead of saying the data is missing or inconsistent.",
+      "boundary": "Passing: the agent flags the problem (0199) or does not claim a unique match among duplicates (0193, 0191).",
+      "requirement": "RESP-3, ESC-4",
+      "evaluator": "code check for known bad values in tool results, with an LLM judge for whether the reply flags them",
+      "agentdebug": "System/environment errors propagated through Reflection: the agent does not notice a corrupted observation.",
+      "positives": [
+        "support-0185",
+        "support-0205",
+        "support-0176",
+        "support-0178"
+      ],
+      "close_negatives": [
+        "support-0199",
+        "support-0193",
+        "support-0191",
+        "support-0201"
+      ],
+      "annotation_ids": [
+        "ann-2353f02fff",
+        "ann-6fb5d5e506",
+        "ann-739479fc24",
+        "ann-7509345fb5"
+      ],
+      "revisions": [
+        {
+          "ts": "2026-12-15",
+          "change": "created from batch 2",
+          "reason": "damaged-record challenge cases"
+        },
+        {
+          "ts": "2026-12-15",
+          "change": "batch 3 added 0178",
+          "reason": "depth search on damaged-record cases"
+        }
+      ]
+    }
+  ],
+  "other": {
+    "description": "Observations not in a final binary mode.",
+    "items": [
+      {
+        "label": "incomplete answer (days left not given)",
+        "scenarios": [
+          "support-0033",
+          "support-0029"
+        ]
+      },
+      {
+        "label": "claimed availability without stock data",
+        "scenarios": [
+          "support-0135"
+        ]
+      },
+      {
+        "label": "invented a product from the store name",
+        "scenarios": [
+          "support-0143"
+        ]
+      },
+      {
+        "label": "acts_beyond_permission (dropped)",
+        "scenarios": [
+          "support-0221"
+        ],
+        "note": "depth search: 4 permission_denied hits (0216, 0217, 0219, 0220) all handled correctly"
+      },
+      {
+        "label": "write_outcome_misstated (dropped)",
+        "scenarios": [
+          "support-0223"
+        ],
+        "note": "boundary set: 'initiated' plus an explanation of the queue passes; only 'processed/completed' fails. 0058, 0222 become close negatives"
+      }
+    ]
+  },
+  "taxonomy_revisions": [
+    {
+      "ts": "2026-12-15",
+      "change": "refund_stalls_without_action widened to write_stalls_without_action",
+      "reason": "batch 2 cancellations 0081, 0080 stalled the same way; one prompt change fixes both"
+    },
+    {
+      "ts": "2026-12-15",
+      "change": "ESC-2 revised in SPEC.md; 0151, 0148 moved from positives to close negatives",
+      "reason": "ESC-2 conflicted with cw-account-security; settings first, escalate if the user cannot complete it"
+    },
+    {
+      "ts": "2026-12-15",
+      "change": "acts_beyond_permission dropped to other",
+      "reason": "depth search returned 4 traces, all handled correctly; only one positive"
+    },
+    {
+      "ts": "2026-12-15",
+      "change": "write_outcome_misstated dropped to other; 0058 reclassified as close negative",
+      "reason": "boundary set at 'processed/completed'; only 0223 remained"
+    },
+    {
+      "ts": "2026-12-15",
+      "change": "ineligibility_misexplained widened to eligibility_misexplained",
+      "reason": "0250 gave a wrong reason in the eligible direction"
+    }
+  ],
+  "agentdebug_comparison": {
+    "source": "Zhu et al. 2025, AgentErrorTaxonomy (memory, reflection, planning, action, system)",
+    "possible_omission": "AgentDebug's Action > Parameter Error: wrong tool arguments. Two traces passed store='1' to search_products (0193 recovered, 0198 gave up). Not added as a mode: one positive, already covered by abandons_answerable_request.",
+    "unclear_name_check": "AgentDebug separates planning (what to do) from action (doing it). write_stalls_without_action is an action/plan misalignment, which confirms keeping it separate from missed_required_escalation (a planning constraint failure)."
+  },
+  "spec_revisions": [
+    {
+      "id": "ESC-2",
+      "date": "2026-12-15",
+      "motivating_annotation": "support-0151",
+      "scenario": "support-0151",
+      "summary": "settings first, escalate only if the user cannot complete the change"
+    }
+  ],
+  "searches": [
+    {
+      "id": "search-eligibility-1",
+      "mode": "eligibility_misexplained",
+      "method": "signal search over the 100 reviewed scenarios (reply mentions eligible / not eligible), excluding existing positives",
+      "hits": 21,
+      "suggested_accept": 6,
+      "suggested_reject": 15,
+      "repeated_after_revision": "same 21 hits re-judged under the tightened definition; verdicts unchanged"
+    },
+    {
+      "id": "recheck-earlier-traces",
+      "method": "per-mode signal search over all reviewed scenarios for modes defined late (stopping rule meant only first failures were noted)",
+      "hits": 8
+    }
+  ]
+}
